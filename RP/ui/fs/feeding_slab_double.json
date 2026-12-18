@@ -17,19 +17,19 @@
       {
         "slot_0@uc.input_slot": {
           "anchor_from": "center", "anchor_to": "center",
-          "collection_index": 0, "offset": [ -20, -2 ], "layer": 2
+          "collection_index": 0, "offset": [ -20, 0 ], "layer": 2
         }
       },
       {
         "slot_1@uc.input_slot": {
           "anchor_from": "center", "anchor_to": "center",
-          "collection_index": 1, "offset": [ 0, -2 ], "layer": 2
+          "collection_index": 1, "offset": [ 0, 0 ], "layer": 2
         }
       },
       {
         "slot_2@uc.input_slot": {
           "anchor_from": "center", "anchor_to": "center",
-          "collection_index": 2, "offset": [ 20, -2 ], "layer": 2
+          "collection_index": 2, "offset": [ 20, 0 ], "layer": 2
         }
       },
       {

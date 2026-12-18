@@ -1,55 +1,10 @@
-
-## ==== addon-i18n ==== 自动提取（源语言 en_US，待翻译）
-ui.how_to_play_screen.l=Bumble
-ui.how_to_play_screen.l_1=Blue Mason
-ui.how_to_play_screen.l_2=Leaf Cutter
-ui.how_to_play_screen.l_3=Blue Banded
-ui.how_to_play_screen.l_4=Dirt
-ui.how_to_play_screen.l_5=Iron
-ui.how_to_play_screen.l_6=Copper
-ui.how_to_play_screen.l_7=Gold
-ui.how_to_play_screen.l_8=Coal
-ui.how_to_play_screen.l_9=Diamond
-ui.how_to_play_screen.l_10=Netherite
-ui.how_to_play_screen.l_11=Lapis
-ui.how_to_play_screen.l_12=Emerald
-ui.how_to_play_screen.l_13=Amethyst
-ui.how_to_play_screen.l_14=Quartz
-ui.how_to_play_screen.l_15=Redstone
-ui.how_to_play_screen.l_16=Glowing
-ui.how_to_play_screen.l_17=Magmatic
-ui.how_to_play_screen.l_18=Echo
-ui.how_to_play_screen.l_19=Ender
-ui.how_to_play_screen.l_20=Obsidian
-ui.how_to_play_screen.l_21=Slime
-ui.how_to_play_screen.l_22=Bone
-ui.how_to_play_screen.l_23=Biomass
-ui.how_to_play_screen.l_24=Mining
-ui.how_to_play_screen.l_25=Magnetic
-ui.how_to_play_screen.l_26=Steel
-ui.how_to_play_screen.l_27=Duranium
-ui.how_to_play_screen.l_28=Energized Iron
-ui.how_to_play_screen.l_29=Tungsten
-ui.how_to_play_screen.l_30=Titanium
-ui.how_to_play_screen.l_31=Aetherium
-entity.utilitycraft:energy_fluid_slot.name=Energy Fluid Slot
-entity.utilitycraft:item.name=Item
-pack.name=Project Bee RP
-pack.description=Project Bee Resource Pack
-
-## ==== addon-i18n ==== 从其他语言补全（待翻译）
-## ──────────────────────────────────────────────────────────────
-## MACHINES
-## ──────────────────────────────────────────────────────────────
+## Project Bee | Chinese (Simplified)
 tile.projectbee:advance_beehive.name=Advanced Beehive
 tile.projectbee:bee_incubator.name=Bee Incubator
 tile.projectbee:breeding_chamber.name=Breeding Chamber
 tile.projectbee:feeding_slab.name=Feeding Slab
 tile.projectbee:powered_centrifuge.name=Powered Centrifuge
 tile.utilitycraft:extension_box.name=Extension Box
-## ──────────────────────────────────────────────────────────────
-## BEE BLOCKS
-## ──────────────────────────────────────────────────────────────
 tile.utilitycraft:bee.name=Bee
 tile.utilitycraft:amethyst_bee.name=Amethyst Bee
 tile.utilitycraft:biomass_bee.name=Biomass Bee
@@ -79,15 +34,19 @@ tile.utilitycraft:redstone_bee.name=Redstone Bee
 tile.utilitycraft:slime_bee.name=Slime Bee
 tile.utilitycraft:adamant_bee.name=Adamant Bee
 tile.utilitycraft:aetherium_bee.name=Aetherium Bee
+tile.utilitycraft:lead_bee.name=Lead Bee
+tile.utilitycraft:silicon_bee.name=Silicon Bee
+tile.utilitycraft:tin_bee.name=Tin Bee
+tile.utilitycraft:bronze_bee.name=Bronze Bee
+tile.utilitycraft:fluxite_bee.name=Fluxite Bee
+tile.utilitycraft:uranium_bee.name=Uranium Bee
+tile.utilitycraft:darloonite_bee.name=Darloonite Bee
 tile.utilitycraft:duranium_bee.name=Duranium Bee
 tile.utilitycraft:energized_iron_bee.name=Energized Iron Bee
 tile.utilitycraft:steel_bee.name=Steel Bee
 tile.utilitycraft:titanium_bee.name=Titanium Bee
 tile.utilitycraft:tungsten_bee.name=Tungsten Bee
 tile.utilitycraft:voltanium_bee.name=Voltanium Bee
-## ──────────────────────────────────────────────────────────────
-## BEE NESTS
-## ──────────────────────────────────────────────────────────────
 tile.utilitycraft:oak_nest.name=Oak Bee Nest
 tile.utilitycraft:birch_nest.name=Birch Bee Nest
 tile.utilitycraft:spruce_nest.name=Spruce Bee Nest
@@ -101,9 +60,6 @@ tile.utilitycraft:nether_quartz_ore_nest.name=Nether Quartz Ore Bee Nest
 tile.utilitycraft:nether_gold_ore_nest.name=Nether Gold Ore Bee Nest
 tile.utilitycraft:glowstone_nest.name=Glowstone Bee Nest
 tile.utilitycraft:endstone_nest.name=End Stone Bee Nest
-## ──────────────────────────────────────────────────────────────
-## COMB BLOCKS
-## ──────────────────────────────────────────────────────────────
 tile.utilitycraft:coal_comb_block.name=Coal Comb Block
 tile.utilitycraft:copper_comb_block.name=Copper Comb Block
 tile.utilitycraft:gold_comb_block.name=Gold Comb Block
@@ -120,9 +76,6 @@ tile.utilitycraft:magmatic_comb_block.name=Magmatic Comb Block
 tile.utilitycraft:glowing_comb_block.name=Glowing Comb Block
 tile.utilitycraft:redstone_comb_block.name=Redstone Comb Block
 tile.utilitycraft:biomass_comb_block.name=Biomass Comb Block
-## ──────────────────────────────────────────────────────────────
-## HONEYCOMBS (items)
-## ──────────────────────────────────────────────────────────────
 item.utilitycraft:iron_comb.name=Iron Comb
 item.utilitycraft:copper_comb.name=Copper Comb
 item.utilitycraft:gold_comb.name=Gold Comb
@@ -151,28 +104,26 @@ item.utilitycraft:blue_mason_comb.name=Blue Mason Comb
 item.utilitycraft:magnetic_comb.name=Magnetic Comb
 item.utilitycraft:adamant_comb.name=Adamant Comb
 item.utilitycraft:aetherium_comb.name=Aetherium Comb
+item.utilitycraft:lead_comb.name=Lead Comb
+item.utilitycraft:silicon_comb.name=Silicon Comb
+item.utilitycraft:tin_comb.name=Tin Comb
+item.utilitycraft:bronze_comb.name=Bronze Comb
+item.utilitycraft:fluxite_comb.name=Fluxite Comb
+item.utilitycraft:uranium_comb.name=Uranium Comb
+item.utilitycraft:darloonite_comb.name=Darloonite Comb
 item.utilitycraft:duranium_comb.name=Duranium Comb
 item.utilitycraft:energized_iron_comb.name=Energized Iron Comb
 item.utilitycraft:steel_comb.name=Steel Comb
 item.utilitycraft:titanium_comb.name=Titanium Comb
 item.utilitycraft:tungsten_comb.name=Tungsten Comb
 item.utilitycraft:voltanium_comb.name=Voltanium Comb
-## ──────────────────────────────────────────────────────────────
-## MISC ITEMS
-## ──────────────────────────────────────────────────────────────
 item.utilitycraft:wax.name=Wax
 item.utilitycraft:honey_treat.name=Honey Treat
 item.utilitycraft:bio_fragment.name=Bio Fragment
-## ──────────────────────────────────────────────────────────────
-## BEE CAGES
-## ──────────────────────────────────────────────────────────────
 item.utilitycraft:bee_cage.name=Bee Cage
 item.utilitycraft:bee_cage_filled.name=Bee Cage (Filled)
 item.utilitycraft:sturdy_bee_cage.name=Sturdy Bee Cage
 item.utilitycraft:sturdy_bee_cage_filled.name=Sturdy Bee Cage (Filled)
-## ──────────────────────────────────────────────────────────────
-## UPGRADES
-## ──────────────────────────────────────────────────────────────
 item.utilitycraft:upgrade_base.name=Upgrade Base
 item.utilitycraft:simulator_upgrade.name=Simulator Upgrade
 item.projectbee:speed_upgrade_1.name=Speed Upgrade I
@@ -180,9 +131,7 @@ item.projectbee:speed_upgrade_2.name=Speed Upgrade II
 item.projectbee:speed_upgrade_3.name=Speed Upgrade III
 item.projectbee:speed_upgrade_4.name=Speed Upgrade IV
 item.projectbee:speed_upgrade_5.name=Speed Upgrade V
-## ──────────────────────────────────────────────────────────────
-## INGOTS
-## ──────────────────────────────────────────────────────────────
+item.projectbee:productivity_upgrade.name=Productivity Upgrade
 item.utilitycraft:steel_ingot.name=Steel Ingot
 item.utilitycraft:energized_iron_ingot.name=Energized Iron Ingot
 item.utilitycraft:duranium_ingot.name=Duranium Ingot
@@ -191,9 +140,6 @@ item.utilitycraft:adamant_ingot.name=Adamant Ingot
 item.utilitycraft:tungsten_ingot.name=Tungsten Ingot
 item.utilitycraft:titanium_ingot.name=Titanium Ingot
 item.utilitycraft:aetherium_shard.name=Aetherium Shard
-## ──────────────────────────────────────────────────────────────
-## ENTITY NAMES
-## ──────────────────────────────────────────────────────────────
 entity.utilitycraft:bee.name=Bee
 entity.utilitycraft:amethyst_bee.name=Amethyst Bee
 entity.utilitycraft:biomass_bee.name=Biomass Bee
@@ -223,15 +169,19 @@ entity.utilitycraft:redstone_bee.name=Redstone Bee
 entity.utilitycraft:slime_bee.name=Slime Bee
 entity.utilitycraft:adamant_bee.name=Adamant Bee
 entity.utilitycraft:aetherium_bee.name=Aetherium Bee
+entity.utilitycraft:lead_bee.name=Lead Bee
+entity.utilitycraft:silicon_bee.name=Silicon Bee
+entity.utilitycraft:tin_bee.name=Tin Bee
+entity.utilitycraft:bronze_bee.name=Bronze Bee
+entity.utilitycraft:fluxite_bee.name=Fluxite Bee
+entity.utilitycraft:uranium_bee.name=Uranium Bee
+entity.utilitycraft:darloonite_bee.name=Darloonite Bee
 entity.utilitycraft:duranium_bee.name=Duranium Bee
 entity.utilitycraft:energized_iron_bee.name=Energized Iron Bee
 entity.utilitycraft:steel_bee.name=Steel Bee
 entity.utilitycraft:titanium_bee.name=Titanium Bee
 entity.utilitycraft:tungsten_bee.name=Tungsten Bee
 entity.utilitycraft:voltanium_bee.name=Voltanium Bee
-## ──────────────────────────────────────────────────────────────
-## SPAWN EGGS
-## ──────────────────────────────────────────────────────────────
 item.spawn_egg.entity.utilitycraft:bee.name=Bee Spawn Egg
 item.spawn_egg.entity.utilitycraft:amethyst_bee.name=Amethyst Bee Spawn Egg
 item.spawn_egg.entity.utilitycraft:biomass_bee.name=Biomass Bee Spawn Egg
@@ -261,23 +211,24 @@ item.spawn_egg.entity.utilitycraft:redstone_bee.name=Redstone Bee Spawn Egg
 item.spawn_egg.entity.utilitycraft:slime_bee.name=Slime Bee Spawn Egg
 item.spawn_egg.entity.utilitycraft:adamant_bee.name=Adamant Bee Spawn Egg
 item.spawn_egg.entity.utilitycraft:aetherium_bee.name=Aetherium Bee Spawn Egg
+item.spawn_egg.entity.utilitycraft:lead_bee.name=Lead Bee Spawn Egg
+item.spawn_egg.entity.utilitycraft:silicon_bee.name=Silicon Bee Spawn Egg
+item.spawn_egg.entity.utilitycraft:tin_bee.name=Tin Bee Spawn Egg
+item.spawn_egg.entity.utilitycraft:bronze_bee.name=Bronze Bee Spawn Egg
+item.spawn_egg.entity.utilitycraft:fluxite_bee.name=Fluxite Bee Spawn Egg
+item.spawn_egg.entity.utilitycraft:uranium_bee.name=Uranium Bee Spawn Egg
+item.spawn_egg.entity.utilitycraft:darloonite_bee.name=Darloonite Bee Spawn Egg
 item.spawn_egg.entity.utilitycraft:duranium_bee.name=Duranium Bee Spawn Egg
 item.spawn_egg.entity.utilitycraft:energized_iron_bee.name=Energized Iron Bee Spawn Egg
 item.spawn_egg.entity.utilitycraft:steel_bee.name=Steel Bee Spawn Egg
 item.spawn_egg.entity.utilitycraft:titanium_bee.name=Titanium Bee Spawn Egg
 item.spawn_egg.entity.utilitycraft:tungsten_bee.name=Tungsten Bee Spawn Egg
 item.spawn_egg.entity.utilitycraft:voltanium_bee.name=Voltanium Bee Spawn Egg
-## ──────────────────────────────────────────────────────────────
-## CREATIVE MENU ITEM GROUPS
-## ──────────────────────────────────────────────────────────────
 projectbee:itemGroup.name.beeupgrades=Bee Upgrades
 projectbee:itemGroup.name.comb_blocks=Comb Blocks
 projectbee:itemGroup.name.nests=Bee Nests
 projectbee:itemGroup.name.machines=Machines
 projectbee:itemGroup.name.combs=Combs
-## ──────────────────────────────────────────────────────────────
-## UI SCREEN TITLES
-## ──────────────────────────────────────────────────────────────
 projectbee.advance_beehive.ui=Advanced Beehive
 projectbee.advance_beehive_expanded.ui=Expanded Beehive
 projectbee.extension_box=Beehive Extension Box
@@ -287,9 +238,6 @@ projectbee.centrifuge.ui=Centrifuge
 projectbee.powered_centrifuge.ui=Powered Centrifuge
 projectbee.feeding_slab.ui=Feeding Slab
 projectbee.feeding_slab_double.ui=Feeding Block
-## ──────────────────────────────────────────────────────────────
-## UI INFO PANELS
-## ──────────────────────────────────────────────────────────────
 ui.projectbee:info.advance_beehive=§eAdvanced Beehive§r\nAn automated beehive that collects bee\nproducts and produces honeycombs.\n\n§bBee Input§r — Insert a filled bee cage\n§bBee Storage§r — Stores up to 5 working bees\n§bCatalyst Slot§r — Insert required catalyst\n§bOutput Grid§r — Collect produced items\n§bUpgrade Slots§r — Install machine upgrades\n\n§7Tip:§r Place an §fExtension Box§r above or\nbelow to expand bee storage to 7 slots.
 ui.projectbee:info.advance_beehive_expanded=§eAdvanced Beehive (Expanded)§r\nExpanded beehive with additional storage.\n\n§bBee Input§r — Insert a filled bee cage\n§bBee Storage§r — Stores up to 7 working bees\n§bCatalyst Slot§r — Insert required catalyst\n§bOutput Grid§r — Collect produced items\n§bUpgrade Slots§r — Install machine upgrades
 ui.projectbee:info.breeding_chamber=§eBreeding Chamber§r\nBreeds two compatible bees to produce\na new offspring species.\n\n§bCage Slots§r — Insert two filled bee cages\n§bFlower Slots§r — Insert matching flowers\n§bOutput§r — Collect baby bee cages\n\n§7Note:§r Cages are not consumed.\n§7One flower per slot is consumed each cycle.
@@ -298,9 +246,6 @@ ui.projectbee:info.centrifuge=§eCentrifuge§r\nProcesses honeycombs into raw ma
 ui.projectbee:info.powered_centrifuge=§ePowered Centrifuge§r\nEnergy-powered centrifuge with faster\nprocessing than the basic model.\n\n§bInput§r — Insert a honeycomb\n§bOutput Grid§r — Collect processed items\n\n§7Requires §aDE§7 per operation.
 ui.projectbee:info.feeding_slab=§eFeeding Slab§r\nHolds food items for the Advanced Beehive\nwhen a Simulator Upgrade is installed.\n\n§bSlots§r — Place food blocks or items\n\n§7Tip:§r Right-click with another Feeding Slab\nto double the storage capacity.
 ui.projectbee:info.feeding_slab_double=§eFeeding Slab (Double)§r\nExpanded feeding slab with 6 storage slots.\n\n§bSlots§r — Place food blocks or items
-## ──────────────────────────────────────────────────────────────
-## UI IO MODE DESCRIPTIONS
-## ──────────────────────────────────────────────────────────────
 ui.projectbee:io.advance_beehive.items=§7Input:§r Bee input, storage, catalyst, upgrade slots\n§7Output:§r 3×3 output grid
 ui.projectbee:io.advance_beehive_expanded.items=§7Input:§r Bee input, expanded storage, catalyst, upgrade slots\n§7Output:§r 3×3 output grid
 ui.projectbee:io.breeding_chamber.items=§7Input:§r Cage and flower slots\n§7Output:§r Baby bee cage output slots
@@ -309,15 +254,12 @@ ui.projectbee:io.centrifuge.items=§7Input:§r Honeycomb input slot\n§7Output:�
 ui.projectbee:io.powered_centrifuge.items=§7Input:§r Honeycomb input slot\n§7Output:§r 3×3 output grid
 ui.projectbee:io.feeding_slab.items=§7Input:§r Food storage slots (3)
 ui.projectbee:io.feeding_slab_double.items=§7Input:§r Food storage slots (6)
-## ──────────────────────────────────────────────────────────────
-## HOW TO PLAY
-## ──────────────────────────────────────────────────────────────
 howtoplay.category.project_bee=Project Bee
 howtoplay.pb.s_a.p=§eProject Bee§r is a bee automation addon. You catch bees, house them in an §bAdvanced Beehive§r, collect their combs and turn them into resources.
 howtoplay.pb.s_loop.h=The Loop
 howtoplay.pb.s_loop.p=§b1.§r Catch a bee with a §bBee Cage§r (swing at it), or find one in a nest.\n§b2.§r Put the filled cage in an §bAdvanced Beehive§r with flowers nearby.\n§b3.§r Take the combs from the output grid.\n§b4.§r Process combs in a §bPowered Centrifuge§r for resources and Wax.\n§b5.§r Breed rarer bees in the §bBreeding Chamber§r and grow babies in the §bBee Incubator§r.
 howtoplay.pb.s_know.h=Good to Know
-howtoplay.pb.s_know.p=§7•§r A hive makes §e3 combs§r per cycle (99% chance). The cycle is 100 ticks (5 s).\n§7•§r Bees like Bee, Biomass, Bumble, Leaf Cutter, Blue Banded and Blue Mason need flowers within 5 blocks. Others don't.\n§7•§r Bred bees are §cbabies§r. Babies can't be released until the Incubator grows them up.\n§7•§r Machines use §eDE (Dorios Energy)§r.\n§7•§r §6Addon Bees§r drop items (ingots, shards) from companion addons. Without those addons the items won't exist.
+howtoplay.pb.s_know.p=§7•§r A hive makes §e3 combs§r per cycle (99% chance). The cycle is 400 ticks (20 s).\n§7•§r Bees like Bee, Biomass, Bumble, Leaf Cutter, Blue Banded and Blue Mason need flowers within 5 blocks. Others don't.\n§7•§r Bred bees are §cbabies§r. Babies can't be released until the Incubator grows them up.\n§7•§r Machines use §eDE (Dorios Energy)§r.\n§7•§r §6Addon Bees§r drop items (ingots, shards) from companion addons. Without those addons the items won't exist.
 howtoplay.pb.s_pages.h=Chapters
 howtoplay.pb.s_pages.p=§7Natural Bees§r — wild and easy bees\n§7Resource Bees§r — ore, gem and mob bees\n§7Addon Bees§r — alloy and advanced bees\n§7Finding Bees§r — catching, spawns, nests, conversion\n§7Breeding§r — every cross with pictures\n§7Machines§r — every machine and troubleshooting\n§7Items & Upgrades§r — cages, treats, upgrades, recipes
 howtoplay.pb:start=Start Here
@@ -399,6 +341,20 @@ howtoplay.pb.add_bees_titanium.h=Titanium Bee
 howtoplay.pb.add_bees_titanium.p=§7Comb:§r §eTitanium Comb§r (3 per cycle, 99%)\n§7Centrifuge:§r §bTitanium Ingot 35%§r + Wax · 16,000 DE · 8s\n§7Incubator:§r 70 Honey Treats\n§7Bred from:§r Tungsten Bee + Diamond Bee (40%) | Titanium Bee + Amethyst Bee (65%)\n§7Simulator food:§r Titanium Block
 howtoplay.pb.add_bees_aetherium.h=Aetherium Bee
 howtoplay.pb.add_bees_aetherium.p=§7Comb:§r §eAetherium Comb§r (3 per cycle, 99%)\n§7Centrifuge:§r §bAetherium Shard 25%§r + Wax · 20,000 DE · 10s\n§7Incubator:§r 90 Honey Treats\n§7Bred from:§r Titanium Bee + Amethyst Bee (35%)\n§7Simulator food:§r Aetherium Block
+howtoplay.pb.add_bees_lead.h=Lead Bee
+howtoplay.pb.add_bees_lead.p=§7Comb:§r §eLead Comb§r (3 per cycle, 99%)\n§7Centrifuge:§r §bRaw Lead 50%§r + Wax · 8,000 DE · 4s\n§7Incubator:§r 30 Honey Treats\n§7Bred from:§r Iron Bee + Mining Bee (40%)\n§7Simulator food:§r Lead Block
+howtoplay.pb.add_bees_silicon.h=Silicon Bee
+howtoplay.pb.add_bees_silicon.p=§7Comb:§r §eSilicon Comb§r (3 per cycle, 99%)\n§7Centrifuge:§r §bSilicon 40%§r + Wax · 10,000 DE · 5s\n§7Incubator:§r 40 Honey Treats\n§7Bred from:§r Quartz Bee + Dirt Bee (40%)\n§7Simulator food:§r Silicon Block
+howtoplay.pb.add_bees_tin.h=Tin Bee
+howtoplay.pb.add_bees_tin.p=§7Comb:§r §eTin Comb§r (3 per cycle, 99%)\n§7Centrifuge:§r §bTin Ingot 35%§r + Wax · 14,000 DE · 7s\n§7Incubator:§r 40 Honey Treats\n§7Bred from:§r Copper Bee + Iron Bee (45%)\n§7Simulator food:§r Tin Block
+howtoplay.pb.add_bees_bronze.h=Bronze Bee
+howtoplay.pb.add_bees_bronze.p=§7Comb:§r §eBronze Comb§r (3 per cycle, 99%)\n§7Centrifuge:§r §bBronze Ingot 35%§r + Wax · 14,000 DE · 7s\n§7Incubator:§r 50 Honey Treats\n§7Bred from:§r Copper Bee + Tin Bee (40%)\n§7Simulator food:§r Bronze Block
+howtoplay.pb.add_bees_fluxite.h=Fluxite Bee
+howtoplay.pb.add_bees_fluxite.p=§7Comb:§r §eFluxite Comb§r (3 per cycle, 99%)\n§7Centrifuge:§r §bFluxite 25%§r + Wax · 16,000 DE · 8s\n§7Incubator:§r 60 Honey Treats\n§7Bred from:§r Redstone Bee + Quartz Bee (40%)\n§7Simulator food:§r Fluxite Block
+howtoplay.pb.add_bees_uranium.h=Uranium Bee
+howtoplay.pb.add_bees_uranium.p=§7Comb:§r §eUranium Comb§r (3 per cycle, 99%)\n§7Centrifuge:§r §bUranium Concentrate 25%§r + Wax · 16,000 DE · 8s\n§7Incubator:§r 70 Honey Treats\n§7Bred from:§r Glowing Bee + Steel Bee (30%)\n§7Simulator food:§r Uranium Block
+howtoplay.pb.add_bees_darloonite.h=Darloonite Bee
+howtoplay.pb.add_bees_darloonite.p=§7Comb:§r §eDarloonite Comb§r (3 per cycle, 99%)\n§7Centrifuge:§r §bDarloonite Crystal 20%§r + Wax · 18,000 DE · 9s\n§7Incubator:§r 80 Honey Treats\n§7Bred from:§r Lapis Bee + Obsidian Bee (30%)\n§7Simulator food:§r Darloonite Block
 howtoplay.pb:add_bees=Addon Bees
 howtoplay.pb:add_bees.title=Project Bee - Addon Bees
 howtoplay.pb.fb_i.p=Four ways to get a bee: catch it, find it in a nest, breed it, or convert it. Breeding has its own chapter.
@@ -410,7 +366,7 @@ howtoplay.pb.fb_nest.h=Nests
 howtoplay.pb.fb_nest.p=Nests slowly spawn bees. Each bee type has its own timer (shown in seconds). Right-click with a §bHoney Treat§r to cut all timers by 30%.
 howtoplay.pb.fb_nest2.p=§bOak Nest§r — Bee 10s, Biomass 15s\n§bBirch Nest§r — Bee 10s, Biomass 15s, Blue Banded 30s\n§bSpruce Nest§r — Bee 10s, Biomass 15s, Leaf Cutter 30s\n§bJungle Nest§r — Biomass 15s, Blue Mason 30s\n§bAcacia Nest§r — Biomass 15s, Bumble 30s\n§bDark Oak Nest§r — Biomass 15s, Magnetic 30s\n§bStone Nest§r — Mining 20s, Dirt 20s\n§bCoarse Dirt Nest§r — Dirt 15s, Biomass 20s\n§bNether Brick Nest§r — Magmatic 25s\n§bNether Quartz Ore Nest§r — Quartz 25s\n§bNether Gold Ore Nest§r — Gold 30s\n§bGlowstone Nest§r — Glowing 25s\n§bEnd Stone Nest§r — Ender 35s
 howtoplay.pb.fb_conv.h=Conversion
-howtoplay.pb.fb_conv.p=Right-click a live bee with the right block to upgrade it (the block is used up):\n§bDiamond Bee§r + Netherite Block → Netherite Bee\n§bDuranium Bee§r + Voltanium Block → Voltanium Bee\n§bVoltanium Bee§r + Adamant Block → Adamant Bee
+howtoplay.pb.fb_conv.p=Right-click a live bee with the right block to upgrade it (the block is used up):\n§bDiamond Bee§r + Netherite Block → Netherite Bee\n§bDuranium Bee§r + Voltanium Block → Voltanium Bee\n§bVoltanium Bee§r + Adamant Block → Adamant Bee\n§bSteel Bee§r + Darloonite Block → Darloonite Bee\n§bNetherite Bee§r + Uranium Block → Uranium Bee
 howtoplay.pb:finding=Finding Bees
 howtoplay.pb:finding.title=Project Bee - Finding Bees
 howtoplay.pb.br_i.p=Breeding makes a §cbaby§r bee from two parents.
@@ -452,7 +408,7 @@ howtoplay.pb:breeding=Breeding
 howtoplay.pb:breeding.title=Project Bee - Breeding
 howtoplay.pb.ma_i.p=All machines use §eDE (Dorios Energy)§r where energy is needed.
 howtoplay.pb.ma_hive.h=Advanced Beehive
-howtoplay.pb.ma_hive.p=Houses up to §b5 bees§r (7 with an Extension Box) and collects their combs.\n§7Slots:§r bee input, bee storage, catalyst, 3×3 output grid, upgrade slots (Speed I–V, Simulator).\n§7Craft:§r Planks x4, Honeycomb x2, Beehive, Campfire, Shears
+howtoplay.pb.ma_hive.p=Houses up to §b5 bees§r (7 with an Extension Box) and collects their combs.\n§7Slots:§r bee input, bee storage, catalyst, 3×3 output grid, upgrade slots (Speed I–V, Productivity, Simulator).\n§7Craft:§r Planks x4, Honeycomb x2, Beehive, Campfire, Shears
 howtoplay.pb.ma_bc.h=Breeding Chamber
 howtoplay.pb.ma_bc.p=Mixes two bees into a baby. Needs 2 filled cages, 2 matching flowers and an empty cage. 200-tick cycle.\n§7Craft:§r Iron Ingot x7, Rose Bush, Bee Nest
 howtoplay.pb.ma_bi.h=Bee Incubator
@@ -478,14 +434,13 @@ howtoplay.pb.it_wax.p=Every comb gives Wax in the centrifuge (99%).
 howtoplay.pb.it_base.h=Upgrade Base
 howtoplay.pb.it_base.p=Ingredient for every upgrade.\n§7Craft:§r Honeycomb x4, Copper Ingot x4, Paper
 howtoplay.pb.it_speed.h=Speed Upgrade I–V
-howtoplay.pb.it_speed.p=Shortens the hive cycle by 5 / 10 / 15 / 20 / 25 ticks and stacks. Base cycle 100 ticks, minimum 10.\n§7Upgrade I:§r Honeycomb x4, Clock x4, Upgrade Base
+howtoplay.pb.it_speed.p=Shortens the hive cycle by 20 / 40 / 60 / 80 / 100 ticks and stacks. Base cycle 400 ticks (20 s), minimum 40 (2 s).\n§7Upgrade I:§r Honeycomb x4, Clock x4, Upgrade Base
 howtoplay.pb.it_sim.h=Simulator Upgrade
 howtoplay.pb.it_sim.p=Hive works without flowers. A bee only produces while its food block is in the Feeding Slab (or placed in front of / under the hive).\n§7Craft:§r Honeycomb x4, Honey Bottle x2, Upgrade Base x2, Speed Upgrade 1
+howtoplay.pb.it_prod.h=Productivity Upgrade
+howtoplay.pb.it_prod.p=Adds +1 to the comb multiplier of a hive (x2, x3, up to x4 with three). One per upgrade slot.\n§7Craft:§r Honeycomb x4, Gold Ingot x4, Upgrade Base
 howtoplay.pb:items=Items & Upgrades
 howtoplay.pb:items.title=Project Bee - Items & Upgrades
-## ──────────────────────────────────────────────────────────────
-## COMB CATALOG
-## ──────────────────────────────────────────────────────────────
 catalog.comb.title=§6=== Comb Catalog ===§r
 catalog.comb.honeycomb=§eHoneycomb§r\n§7Source:§r Vanilla Bee\n§7Centrifuge:§r Wax (99%)
 catalog.comb.iron=§eIron Comb§r\n§7Source:§r Iron Bee\n§7Centrifuge:§r Raw Iron (50%), Wax (99%)
@@ -522,3 +477,57 @@ catalog.comb.adamant=§eAdamant Comb§r\n§7Source:§r Adamant Bee\n§7Centrifug
 catalog.comb.tungsten=§eTungsten Comb§r\n§7Source:§r Tungsten Bee\n§7Centrifuge:§r Tungsten Ingot (50%), Wax (99%)
 catalog.comb.titanium=§eTitanium Comb§r\n§7Source:§r Titanium Bee\n§7Centrifuge:§r Titanium Ingot (50%), Wax (99%)
 catalog.comb.aetherium=§eAetherium Comb§r\n§7Source:§r Aetherium Bee\n§7Centrifuge:§r Aetherium Shard (50%), Wax (99%)
+catalog.comb.lead=§eLead Comb§r\n§7Source:§r Lead Bee\n§7Centrifuge:§r Raw Lead (50%), Wax (99%)
+catalog.comb.silicon=§eSilicon Comb§r\n§7Source:§r Silicon Bee\n§7Centrifuge:§r Silicon (40%), Wax (99%)
+catalog.comb.tin=§eTin Comb§r\n§7Source:§r Tin Bee\n§7Centrifuge:§r Tin Ingot (50%), Wax (99%)
+catalog.comb.bronze=§eBronze Comb§r\n§7Source:§r Bronze Bee\n§7Centrifuge:§r Bronze Ingot (50%), Wax (99%)
+catalog.comb.fluxite=§eFluxite Comb§r\n§7Source:§r Fluxite Bee\n§7Centrifuge:§r Fluxite (50%), Wax (99%)
+catalog.comb.uranium=§eUranium Comb§r\n§7Source:§r Uranium Bee\n§7Centrifuge:§r Uranium Concentrate (50%), Wax (99%)
+catalog.comb.darloonite=§eDarloonite Comb§r\n§7Source:§r Darloonite Bee\n§7Centrifuge:§r Darloonite Crystal (50%), Wax (99%)
+ui.how_to_play_screen.l=Bumble
+ui.how_to_play_screen.l_1=Blue Mason
+ui.how_to_play_screen.l_2=Leaf Cutter
+ui.how_to_play_screen.l_3=Blue Banded
+ui.how_to_play_screen.l_4=Dirt
+ui.how_to_play_screen.l_5=Iron
+ui.how_to_play_screen.l_6=Copper
+ui.how_to_play_screen.l_7=Gold
+ui.how_to_play_screen.l_8=Coal
+ui.how_to_play_screen.l_9=Diamond
+ui.how_to_play_screen.l_10=Netherite
+ui.how_to_play_screen.l_11=Lapis
+ui.how_to_play_screen.l_12=Emerald
+ui.how_to_play_screen.l_13=Amethyst
+ui.how_to_play_screen.l_14=Quartz
+ui.how_to_play_screen.l_15=Redstone
+ui.how_to_play_screen.l_16=Glowing
+ui.how_to_play_screen.l_17=Magmatic
+ui.how_to_play_screen.l_18=Echo
+ui.how_to_play_screen.l_19=Ender
+ui.how_to_play_screen.l_20=Obsidian
+ui.how_to_play_screen.l_21=Slime
+ui.how_to_play_screen.l_22=Bone
+ui.how_to_play_screen.l_23=Biomass
+ui.how_to_play_screen.l_24=Mining
+ui.how_to_play_screen.l_25=Magnetic
+ui.how_to_play_screen.l_26=Steel
+ui.how_to_play_screen.l_27=Duranium
+ui.how_to_play_screen.l_28=Energized Iron
+ui.how_to_play_screen.l_29=Tungsten
+ui.how_to_play_screen.l_30=Titanium
+ui.how_to_play_screen.l_31=Aetherium
+entity.utilitycraft:energy_fluid_slot.name=Energy Fluid Slot
+entity.utilitycraft:item.name=Item
+pack.name=Project Bee RP
+pack.description=Project Bee Resource Pack
+item.projectbee:heart_bar_0.name=Heart Bar 0
+item.projectbee:heart_bar_1.name=Heart Bar 1
+item.projectbee:heart_bar_2.name=Heart Bar 2
+item.projectbee:heart_bar_3.name=Heart Bar 3
+item.projectbee:heart_bar_4.name=Heart Bar 4
+item.projectbee:heart_bar_5.name=Heart Bar 5
+item.projectbee:heart_bar_6.name=Heart Bar 6
+item.projectbee:heart_bar_7.name=Heart Bar 7
+item.projectbee:heart_bar_8.name=Heart Bar 8
+item.projectbee:heart_bar_9.name=Heart Bar 9
+entity.utilitycraft:powered_centrifuge.name=Powered Centrifuge

@@ -1749,6 +1749,321 @@
                         }
                     ]
                 }
+            },
+            {
+                "pad_add_bees_tin@how_to_play_common.padding": {}
+            },
+            {
+                "h_add_bees_tin@how_to_play_common.header": {
+                    "$text": "howtoplay.pb.add_bees_tin.h"
+                }
+            },
+            {
+                "e_add_bees_tin": {
+                    "type": "panel",
+                    "size": [
+                        "100%",
+                        "100%c"
+                    ],
+                    "min_size": [
+                        0,
+                        72
+                    ],
+                    "controls": [
+                        {
+                            "p_add_bees_tin@how_to_play_common.paragraph": {
+                                "$text": "howtoplay.pb.add_bees_tin.p"
+                            }
+                        },
+                        {
+                            "i_add_bees_tin": {
+                                "type": "image",
+                                "layer": 3,
+                                "texture": "textures/ui/wiki/bees/tin",
+                                "size": [
+                                    72,
+                                    72
+                                ],
+                                "anchor_from": "top_right",
+                                "anchor_to": "top_right",
+                                "offset": [
+                                    -4,
+                                    2
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "pad_add_bees_bronze@how_to_play_common.padding": {}
+            },
+            {
+                "h_add_bees_bronze@how_to_play_common.header": {
+                    "$text": "howtoplay.pb.add_bees_bronze.h"
+                }
+            },
+            {
+                "e_add_bees_bronze": {
+                    "type": "panel",
+                    "size": [
+                        "100%",
+                        "100%c"
+                    ],
+                    "min_size": [
+                        0,
+                        72
+                    ],
+                    "controls": [
+                        {
+                            "p_add_bees_bronze@how_to_play_common.paragraph": {
+                                "$text": "howtoplay.pb.add_bees_bronze.p"
+                            }
+                        },
+                        {
+                            "i_add_bees_bronze": {
+                                "type": "image",
+                                "layer": 3,
+                                "texture": "textures/ui/wiki/bees/bronze",
+                                "size": [
+                                    72,
+                                    72
+                                ],
+                                "anchor_from": "top_right",
+                                "anchor_to": "top_right",
+                                "offset": [
+                                    -4,
+                                    2
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "pad_add_bees_fluxite@how_to_play_common.padding": {}
+            },
+            {
+                "h_add_bees_fluxite@how_to_play_common.header": {
+                    "$text": "howtoplay.pb.add_bees_fluxite.h"
+                }
+            },
+            {
+                "e_add_bees_fluxite": {
+                    "type": "panel",
+                    "size": [
+                        "100%",
+                        "100%c"
+                    ],
+                    "min_size": [
+                        0,
+                        72
+                    ],
+                    "controls": [
+                        {
+                            "p_add_bees_fluxite@how_to_play_common.paragraph": {
+                                "$text": "howtoplay.pb.add_bees_fluxite.p"
+                            }
+                        },
+                        {
+                            "i_add_bees_fluxite": {
+                                "type": "image",
+                                "layer": 3,
+                                "texture": "textures/ui/wiki/bees/fluxite",
+                                "size": [
+                                    72,
+                                    72
+                                ],
+                                "anchor_from": "top_right",
+                                "anchor_to": "top_right",
+                                "offset": [
+                                    -4,
+                                    2
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "pad_add_bees_uranium@how_to_play_common.padding": {}
+            },
+            {
+                "h_add_bees_uranium@how_to_play_common.header": {
+                    "$text": "howtoplay.pb.add_bees_uranium.h"
+                }
+            },
+            {
+                "e_add_bees_uranium": {
+                    "type": "panel",
+                    "size": [
+                        "100%",
+                        "100%c"
+                    ],
+                    "min_size": [
+                        0,
+                        72
+                    ],
+                    "controls": [
+                        {
+                            "p_add_bees_uranium@how_to_play_common.paragraph": {
+                                "$text": "howtoplay.pb.add_bees_uranium.p"
+                            }
+                        },
+                        {
+                            "i_add_bees_uranium": {
+                                "type": "image",
+                                "layer": 3,
+                                "texture": "textures/ui/wiki/bees/uranium",
+                                "size": [
+                                    72,
+                                    72
+                                ],
+                                "anchor_from": "top_right",
+                                "anchor_to": "top_right",
+                                "offset": [
+                                    -4,
+                                    2
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "pad_add_bees_darloonite@how_to_play_common.padding": {}
+            },
+            {
+                "h_add_bees_darloonite@how_to_play_common.header": {
+                    "$text": "howtoplay.pb.add_bees_darloonite.h"
+                }
+            },
+            {
+                "e_add_bees_darloonite": {
+                    "type": "panel",
+                    "size": [
+                        "100%",
+                        "100%c"
+                    ],
+                    "min_size": [
+                        0,
+                        72
+                    ],
+                    "controls": [
+                        {
+                            "p_add_bees_darloonite@how_to_play_common.paragraph": {
+                                "$text": "howtoplay.pb.add_bees_darloonite.p"
+                            }
+                        },
+                        {
+                            "i_add_bees_darloonite": {
+                                "type": "image",
+                                "layer": 3,
+                                "texture": "textures/ui/wiki/bees/darloonite",
+                                "size": [
+                                    72,
+                                    72
+                                ],
+                                "anchor_from": "top_right",
+                                "anchor_to": "top_right",
+                                "offset": [
+                                    -4,
+                                    2
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "pad_add_bees_lead@how_to_play_common.padding": {}
+            },
+            {
+                "h_add_bees_lead@how_to_play_common.header": {
+                    "$text": "howtoplay.pb.add_bees_lead.h"
+                }
+            },
+            {
+                "e_add_bees_lead": {
+                    "type": "panel",
+                    "size": [
+                        "100%",
+                        "100%c"
+                    ],
+                    "min_size": [
+                        0,
+                        72
+                    ],
+                    "controls": [
+                        {
+                            "p_add_bees_lead@how_to_play_common.paragraph": {
+                                "$text": "howtoplay.pb.add_bees_lead.p"
+                            }
+                        },
+                        {
+                            "i_add_bees_lead": {
+                                "type": "image",
+                                "layer": 3,
+                                "texture": "textures/ui/wiki/bees/lead",
+                                "size": [
+                                    72,
+                                    72
+                                ],
+                                "anchor_from": "top_right",
+                                "anchor_to": "top_right",
+                                "offset": [
+                                    -4,
+                                    2
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "pad_add_bees_silicon@how_to_play_common.padding": {}
+            },
+            {
+                "h_add_bees_silicon@how_to_play_common.header": {
+                    "$text": "howtoplay.pb.add_bees_silicon.h"
+                }
+            },
+            {
+                "e_add_bees_silicon": {
+                    "type": "panel",
+                    "size": [
+                        "100%",
+                        "100%c"
+                    ],
+                    "min_size": [
+                        0,
+                        72
+                    ],
+                    "controls": [
+                        {
+                            "p_add_bees_silicon@how_to_play_common.paragraph": {
+                                "$text": "howtoplay.pb.add_bees_silicon.p"
+                            }
+                        },
+                        {
+                            "i_add_bees_silicon": {
+                                "type": "image",
+                                "layer": 3,
+                                "texture": "textures/ui/wiki/bees/silicon",
+                                "size": [
+                                    72,
+                                    72
+                                ],
+                                "anchor_from": "top_right",
+                                "anchor_to": "top_right",
+                                "offset": [
+                                    -4,
+                                    2
+                                ]
+                            }
+                        }
+                    ]
+                }
             }
         ]
     },
@@ -8329,6 +8644,51 @@
                                 "type": "image",
                                 "layer": 3,
                                 "texture": "textures/ui/wiki/items/simulator",
+                                "size": [
+                                    40,
+                                    40
+                                ],
+                                "anchor_from": "top_right",
+                                "anchor_to": "top_right",
+                                "offset": [
+                                    -4,
+                                    2
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "pad_it_prod@how_to_play_common.padding": {}
+            },
+            {
+                "h_it_prod@how_to_play_common.header": {
+                    "$text": "howtoplay.pb.it_prod.h"
+                }
+            },
+            {
+                "e_it_prod": {
+                    "type": "panel",
+                    "size": [
+                        "100%",
+                        "100%c"
+                    ],
+                    "min_size": [
+                        0,
+                        40
+                    ],
+                    "controls": [
+                        {
+                            "p_it_prod@how_to_play_common.paragraph": {
+                                "$text": "howtoplay.pb.it_prod.p"
+                            }
+                        },
+                        {
+                            "i_it_prod": {
+                                "type": "image",
+                                "layer": 3,
+                                "texture": "textures/ui/wiki/items/productivity",
                                 "size": [
                                     40,
                                     40

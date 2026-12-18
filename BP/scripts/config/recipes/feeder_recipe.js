@@ -240,4 +240,46 @@ export const feederBlocks = [
             "utilitycraft:aetherium_block"
         ]
     },
+    {
+        beeId: "utilitycraft:tin_bee",
+        feederBlocks: [
+            "utilitycraft:tin_block"
+        ]
+    },
+    {
+        beeId: "utilitycraft:bronze_bee",
+        feederBlocks: [
+            "utilitycraft:bronze_block"
+        ]
+    },
+    {
+        beeId: "utilitycraft:fluxite_bee",
+        feederBlocks: [
+            "utilitycraft:fluxite_block"
+        ]
+    },
+    {
+        beeId: "utilitycraft:uranium_bee",
+        feederBlocks: [
+            "utilitycraft:uranium_block"
+        ]
+    },
+    {
+        beeId: "utilitycraft:darloonite_bee",
+        feederBlocks: [
+            "utilitycraft:darloonite_block"
+        ]
+    },
+    {
+        beeId: "utilitycraft:lead_bee",
+        feederBlocks: [
+            "utilitycraft:lead_block"
+        ]
+    },
+    {
+        beeId: "utilitycraft:silicon_bee",
+        feederBlocks: [
+            "utilitycraft:silicon_block"
+        ]
+    },
 ];

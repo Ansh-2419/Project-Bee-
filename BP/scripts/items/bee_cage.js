@@ -14,6 +14,7 @@ import {
 } from "../core/bee.js";
 import { isOnCooldown, setCooldown } from "../core/cooldown.js";
 import { registry } from "DoriosLib/index.js";
+import { readGenes } from "../core/genetics.js";
 import { convertBee } from "./bee_conversion.js";
 
 const ACTION_ID         = "bee_cage";
@@ -102,6 +103,7 @@ function captureBeeWithEmptyCage(player, bee, heldItem, slot) {
         filledCageId: beeCageType.filledCageIds[cageType.index],
         beeId:        bee.typeId,
         isBaby,
+        genes:        readGenes(bee),
     });
 
     // Determine where the filled cage will land before removing the bee.

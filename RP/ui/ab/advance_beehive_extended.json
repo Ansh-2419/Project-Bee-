@@ -188,7 +188,7 @@
           "collection_index": 11,
           "offset": [
             16,
-            53
+            50
           ],
           "layer": 2
         }
@@ -199,7 +199,7 @@
           "texture": "textures/ui/bottle_overaly",
           "anchor_from": "top_middle",
           "anchor_to": "top_middle",
-          "offset": [17, 53],
+          "offset": [16, 50],
           "size": [16, 16],
           "layer": 5
         }
@@ -208,7 +208,7 @@
         "progress@uc.item_display_medium": {
           "anchor_from": "center",
           "anchor_to": "center",
-          "offset": [8.5, 4.5],
+          "offset": [9, 4],
           "collection_index": 2
         }
       },

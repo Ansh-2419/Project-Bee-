@@ -18,7 +18,7 @@
                         "$screen_bg_content": "common.screen_background"
                     },
                     {
-                        "requires": "($temp_container_title = 'entity.utilitycraft:powered_centrifuge.name')",
+                        "requires": "($temp_container_title = 'projectbee.powered_centrifuge.ui')",
                         "$screen_content": "powered_centrifuge.utility_panel",
                         "$screen_bg_content": "common.screen_background"
                     },
@@ -40,6 +40,11 @@
                     {
                         "requires": "($temp_container_title = 'projectbee.bee_incubator.ui')",
                         "$screen_content": "bee_incubator.utility_panel",
+                        "$screen_bg_content": "common.screen_background"
+                    },
+                    {
+                        "requires": "($temp_container_title = 'entity.utilitycraft:powered_centrifuge.name')",
+                        "$screen_content": "powered_centrifuge.utility_panel",
                         "$screen_bg_content": "common.screen_background"
                     }
                 ]

@@ -1,7 +1,8 @@
 // ============================================================
 // Project Bee — Machines
 // ============================================================
-import "./advance_beehive.js";
+import "./orphans.js";
+import "./beehive/main.js";
 import "./feeding_slab.js";
 import "./centrifuge.js";
 import "./breeding_chamber.js";

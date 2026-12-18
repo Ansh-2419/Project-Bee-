@@ -107,7 +107,7 @@
           "collection_index": 3,
           "offset": [
             -26,
-            25
+            27
           ],
           "layer": 2
         }
@@ -130,6 +130,16 @@
           "$collection_index_7": 10,
           "$collection_index_8": 11,
           "$collection_index_9": 12
+        }
+      },
+      {
+        "upgrades_tab@uc.upgrades_tab": {
+          "$right_machine_tabs_name": "$right_machine_tabs_name",
+          "$upgrade_toggle_control_name": "$upgrade_toggle_control_name",
+          "$upgrade_index_1": 19,
+          "$upgrade_index_2": 20,
+          "$upgrade_index_3": 21,
+          "$upgrade_index_4": 22
         }
       },
       {
@@ -163,7 +173,8 @@
           "$info_description": "ui.projectbee:info.powered_centrifuge"
         }
       }
-    ]
+    ],
+    "$upgrade_toggle_control_name|default": "upgrade_toggle_button"
   },
   "utility_panel": {
     "type": "panel",

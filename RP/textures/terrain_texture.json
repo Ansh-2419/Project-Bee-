@@ -343,6 +343,27 @@
     "utilitycraft:aetherium_bee": {
       "textures": "textures/entity/bee/aetherium/bee"
     },
+    "utilitycraft:lead_bee": {
+      "textures": "textures/entity/bee/lead/bee"
+    },
+    "utilitycraft:silicon_bee": {
+      "textures": "textures/entity/bee/silicon/bee"
+    },
+    "utilitycraft:tin_bee": {
+      "textures": "textures/entity/bee/tin/bee"
+    },
+    "utilitycraft:bronze_bee": {
+      "textures": "textures/entity/bee/bronze/bee"
+    },
+    "utilitycraft:fluxite_bee": {
+      "textures": "textures/entity/bee/fluxite/bee"
+    },
+    "utilitycraft:uranium_bee": {
+      "textures": "textures/entity/bee/uranium/bee"
+    },
+    "utilitycraft:darloonite_bee": {
+      "textures": "textures/entity/bee/darloonite/bee"
+    },
     "utilitycraft:steel_bee": {
       "textures": "textures/entity/bee/steel/bee"
     },
@@ -357,6 +378,12 @@
     },
     "utilitycraft:adamant_bee": {
       "textures": "textures/entity/bee/adamant/bee"
+    },
+    "projectbee:machines": {
+      "textures": "textures/blocks/projectbee/machines"
+    },
+    "projectbee:machines_on": {
+      "textures": "textures/blocks/projectbee/machines_on"
     }
   }
 }

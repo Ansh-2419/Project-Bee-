@@ -194,4 +194,71 @@ export const breedingRecipes = [
             { beeId: "utilitycraft:titanium_bee",  weight: 65 },
         ]
     },
+
+    // ── Tin / Bronze / Fluxite / Uranium / Darloonite bees ───
+    {
+        parent1: "utilitycraft:copper_bee",
+        parent2: "utilitycraft:iron_bee",
+        flowerTypes: ALL_FLOWERS,
+        outputs: [
+            { beeId: "utilitycraft:tin_bee", weight: 45 },
+            { beeId: "utilitycraft:copper_bee", weight: 55 },
+        ]
+    },
+    {
+        parent1: "utilitycraft:copper_bee",
+        parent2: "utilitycraft:tin_bee",
+        flowerTypes: ALL_FLOWERS,
+        outputs: [
+            { beeId: "utilitycraft:bronze_bee", weight: 40 },
+            { beeId: "utilitycraft:tin_bee", weight: 60 },
+        ]
+    },
+    {
+        parent1: "utilitycraft:redstone_bee",
+        parent2: "utilitycraft:quartz_bee",
+        flowerTypes: ALL_FLOWERS,
+        outputs: [
+            { beeId: "utilitycraft:fluxite_bee", weight: 40 },
+            { beeId: "utilitycraft:redstone_bee", weight: 60 },
+        ]
+    },
+    {
+        parent1: "utilitycraft:glowing_bee",
+        parent2: "utilitycraft:steel_bee",
+        flowerTypes: ALL_FLOWERS,
+        outputs: [
+            { beeId: "utilitycraft:uranium_bee", weight: 30 },
+            { beeId: "utilitycraft:steel_bee", weight: 70 },
+        ]
+    },
+    {
+        parent1: "utilitycraft:lapis_bee",
+        parent2: "utilitycraft:obsidian_bee",
+        flowerTypes: ["minecraft:allium", "minecraft:cornflower"],
+        outputs: [
+            { beeId: "utilitycraft:darloonite_bee", weight: 30 },
+            { beeId: "utilitycraft:obsidian_bee", weight: 70 },
+        ]
+    },
+
+    // ── Tin / Bronze / Fluxite / Uranium / Darloonite bees ───
+    {
+        parent1: "utilitycraft:iron_bee",
+        parent2: "utilitycraft:mining_bee",
+        flowerTypes: ALL_FLOWERS,
+        outputs: [
+            { beeId: "utilitycraft:lead_bee", weight: 40 },
+            { beeId: "utilitycraft:iron_bee", weight: 60 },
+        ]
+    },
+    {
+        parent1: "utilitycraft:quartz_bee",
+        parent2: "utilitycraft:dirt_bee",
+        flowerTypes: ALL_FLOWERS,
+        outputs: [
+            { beeId: "utilitycraft:silicon_bee", weight: 40 },
+            { beeId: "utilitycraft:quartz_bee", weight: 65 },
+        ]
+    },
 ];

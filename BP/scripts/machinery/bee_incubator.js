@@ -15,7 +15,10 @@ import { Machine, registerIOInterface } from "DoriosCore/index.js";
 import * as DoriosLib from "DoriosLib/index.js";
 import { beeCageType, BEE_DATA_PROP, BEE_BABY_PROP } from "../data/data.js";
 import { createFilledCage } from "../core/bee.js";
+import { readGenes } from "../core/genetics.js";
 import { incubateCost } from "../config/recipes/energy/bee_incubator.js";
+import { registerMachineBlock } from "./orphans.js";
+import { withDefaults } from "./machineDefaults.js";
 
 const BLOCK_ID = "projectbee:bee_incubator";
 const UI_TITLE = "projectbee.bee_incubator.ui";
@@ -27,6 +30,14 @@ const HONEY_TREAT_SLOT = 5;
 const HONEY_TREAT_ID   = "utilitycraft:honey_treat";
 
 const DEFAULT_ENERGY_COST = 8_000;
+const DEFAULTS = { entity: { type: "machine", inventory_size: 12 }, machine: { energy_cap: 64000, energy_cost: DEFAULT_ENERGY_COST, rate_speed_base: 40, upgrades: [] } };
+
+// Entity title is the UI title (set below) or, before the first tick,
+// the one Machine.spawnEntity assigns: entity.utilitycraft:<block name>.name
+registerMachineBlock({
+    blockId: BLOCK_ID,
+    titles:  [UI_TITLE, "entity.utilitycraft:bee_incubator.name"],
+});
 
 // ── IO interface ──────────────────────────────────────────────
 
@@ -47,7 +58,8 @@ registerIOInterface(BLOCK_ID, {
 
 DoriosLib.registry.blockComponent(BLOCK_ID, {
 
-    beforeOnPlayerPlace(event, { params: settings }) {
+    beforeOnPlayerPlace(event, { params }) {
+        const settings = withDefaults(params, DEFAULTS);
         if (!event.player) return;
         Machine.spawnEntity(event, settings, () => {
             const machine = new Machine(event.block, { ...settings, ignoreTick: true });
@@ -60,7 +72,8 @@ DoriosLib.registry.blockComponent(BLOCK_ID, {
         });
     },
 
-    onTick({ block }, { params: settings }) {
+    onTick({ block }, { params }) {
+        const settings = withDefaults(params, DEFAULTS);
         if (!globalThis.worldLoaded) return;
 
         const machine = new Machine(block, settings);
@@ -150,6 +163,7 @@ DoriosLib.registry.blockComponent(BLOCK_ID, {
                 filledCageId: inputItem.typeId,
                 beeId,
                 isBaby: false,
+                genes: readGenes(inputItem),
             });
 
             inv.getSlot(INPUT_SLOT).setItem(undefined);

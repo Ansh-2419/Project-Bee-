@@ -1,7 +1,7 @@
 import * as DoriosLib from "DoriosLib/index.js";
 import { ItemStack, world } from "@minecraft/server";
 import * as Constants from "./constants.js";
-import { EnergyStorage } from "./energyStorage";
+import { EnergyStorage } from "./energyStorage.js";
 import { OutputTracker } from "./outputTracker.js";
 import { TickScheduler } from "./tickScheduler.js";
 import { resolveItemContainerAt } from "./itemContainers.js";
@@ -17,7 +17,7 @@ import {
   resolveGasContainerAt,
   transferGas,
 } from "./gasContainers.js";
-import * as Utils from "../utils/entity";
+import * as Utils from "../utils/entity.js";
 import { ensureItemIOConfig } from "../interfaces/itemIO.js";
 import { ensureFluidIOConfig } from "../interfaces/fluidIO.js";
 import { ensureGasIOConfig } from "../interfaces/gasIO.js";

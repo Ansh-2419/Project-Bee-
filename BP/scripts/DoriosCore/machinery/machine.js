@@ -1,21 +1,21 @@
 import * as DoriosLib from "DoriosLib/index.js";
 import { ItemStack, system } from "@minecraft/server";
 import * as Constants from "./constants.js";
-import { EnergyStorage } from "./energyStorage";
-import { FluidStorage } from "./fluidStorage";
+import { EnergyStorage } from "./energyStorage.js";
+import { FluidStorage } from "./fluidStorage.js";
 import { GasStorage } from "./gasStorage.js";
 import {
   createResourceLore,
   getResourcesFromItem,
   restoreResourceSnapshot,
 } from "./resourceLore.js";
-import { BasicMachine } from "./basicMachine";
+import { BasicMachine } from "./basicMachine.js";
 import { OutputTracker } from "./outputTracker.js";
 import { resolveItemContainerAt } from "./itemContainers.js";
 import { TickScheduler } from "./tickScheduler.js";
 import { MachineUpgradeRegistry } from "./machineUpgrades.js";
-import { Rotation } from "../utils/rotation";
-import * as Utils from "../utils/entity";
+import { Rotation } from "../utils/rotation.js";
+import * as Utils from "../utils/entity.js";
 import { InterfaceManager } from "../interfaces/index.js";
 import { ensureItemIOConfig } from "../interfaces/itemIO.js";
 import { ensureFluidIOConfig } from "../interfaces/fluidIO.js";

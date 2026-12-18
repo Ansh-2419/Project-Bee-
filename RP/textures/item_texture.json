@@ -188,6 +188,27 @@
     "utilitycraft:aetherium_comb": {
       "textures": "textures/items/honeycombs/aetherium"
     },
+    "utilitycraft:tin_comb": {
+      "textures": "textures/items/honeycombs/tin"
+    },
+    "utilitycraft:bronze_comb": {
+      "textures": "textures/items/honeycombs/bronze"
+    },
+    "utilitycraft:fluxite_comb": {
+      "textures": "textures/items/honeycombs/fluxite"
+    },
+    "utilitycraft:uranium_comb": {
+      "textures": "textures/items/honeycombs/uranium"
+    },
+    "utilitycraft:darloonite_comb": {
+      "textures": "textures/items/honeycombs/darloonite"
+    },
+    "utilitycraft:lead_comb": {
+      "textures": "textures/items/honeycombs/lead"
+    },
+    "utilitycraft:silicon_comb": {
+      "textures": "textures/items/honeycombs/silicon"
+    },
     "utilitycraft:steel_bee": {
       "textures": "textures/entity/bee/steel/bee"
     },
@@ -211,6 +232,30 @@
     },
     "utilitycraft:aetherium_bee": {
       "textures": "textures/entity/bee/aetherium/bee"
+    },
+    "utilitycraft:lead_bee": {
+      "textures": "textures/entity/bee/lead/bee"
+    },
+    "utilitycraft:silicon_bee": {
+      "textures": "textures/entity/bee/silicon/bee"
+    },
+    "utilitycraft:tin_bee": {
+      "textures": "textures/entity/bee/tin/bee"
+    },
+    "utilitycraft:bronze_bee": {
+      "textures": "textures/entity/bee/bronze/bee"
+    },
+    "utilitycraft:fluxite_bee": {
+      "textures": "textures/entity/bee/fluxite/bee"
+    },
+    "utilitycraft:uranium_bee": {
+      "textures": "textures/entity/bee/uranium/bee"
+    },
+    "utilitycraft:darloonite_bee": {
+      "textures": "textures/entity/bee/darloonite/bee"
+    },
+    "projectbee:productivity_upgrade": {
+      "textures": "textures/items/upgrades/productivity"
     }
   }
 }

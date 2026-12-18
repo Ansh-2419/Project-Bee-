@@ -8,27 +8,27 @@
     "name": "Project Bee",
     "description": "Project Bee",
     "uuid": "e93789d5-fdcc-4c60-b68b-1dc206976111",
-    "version": [0, 1, 0],
+    "version": [0, 3, 0],
     "min_engine_version": [1, 21, 0]
   },
   "modules": [
     {
       "type": "data",
       "uuid": "b025b5cd-86a0-4dc0-83e9-b667035ae111",
-      "version": [0, 1, 0]
+      "version": [0, 3, 0]
     },
     {
       "type": "script",
       "language": "javascript",
       "uuid": "ebd32630-5d4e-4228-b2e7-c37b08ea9111",
-      "version": [0, 1, 0],
+      "version": [0, 3, 0],
       "entry": "scripts/main.js"
     }
   ],
   "dependencies": [
     {
       "uuid": "f35f66ac-7319-46f4-8538-d1479259a111",
-      "version": [0, 1, 0]
+      "version": [0, 3, 0]
     },
     {
       "module_name": "@minecraft/server",

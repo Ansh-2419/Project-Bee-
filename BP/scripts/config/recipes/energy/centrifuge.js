@@ -441,4 +441,87 @@ export const centrifugeRecipes = [
     energyCost: 20000,
     seconds: 10
   },
+
+  {
+    input: { itemId: "utilitycraft:tin_comb", amount: 1 },
+    output: {
+      items: [
+        { itemId: "utilitycraft:tin_ingot", count: 1, chance: 35 },
+        { itemId: "utilitycraft:wax",        count: 1, chance: 99 }
+      ]
+    },
+    energyCost: 14000,
+    seconds: 7
+  },
+
+  {
+    input: { itemId: "utilitycraft:bronze_comb", amount: 1 },
+    output: {
+      items: [
+        { itemId: "utilitycraft:bronze_ingot", count: 1, chance: 35 },
+        { itemId: "utilitycraft:wax",        count: 1, chance: 99 }
+      ]
+    },
+    energyCost: 14000,
+    seconds: 7
+  },
+
+  {
+    input: { itemId: "utilitycraft:fluxite_comb", amount: 1 },
+    output: {
+      items: [
+        { itemId: "utilitycraft:fluxite", count: 1, chance: 25 },
+        { itemId: "utilitycraft:wax",        count: 1, chance: 99 }
+      ]
+    },
+    energyCost: 16000,
+    seconds: 8
+  },
+
+  {
+    input: { itemId: "utilitycraft:uranium_comb", amount: 1 },
+    output: {
+      items: [
+        { itemId: "utilitycraft:uranium_concentrate", count: 1, chance: 25 },
+        { itemId: "utilitycraft:wax",        count: 1, chance: 99 }
+      ]
+    },
+    energyCost: 16000,
+    seconds: 8
+  },
+
+  {
+    input: { itemId: "utilitycraft:darloonite_comb", amount: 1 },
+    output: {
+      items: [
+        { itemId: "utilitycraft:darloonite_crystal", count: 1, chance: 20 },
+        { itemId: "utilitycraft:wax",        count: 1, chance: 99 }
+      ]
+    },
+    energyCost: 18000,
+    seconds: 9
+  },
+  {
+    input: { itemId: "utilitycraft:lead_comb", amount: 1 },
+    output: {
+      items: [
+        { itemId: "utilitycraft:raw_lead", count: 1, chance: 50 },
+        { itemId: "utilitycraft:wax",        count: 1, chance: 99 }
+      ]
+    },
+    energyCost: 8000,
+    seconds: 4
+  },
+
+  {
+    input: { itemId: "utilitycraft:silicon_comb", amount: 1 },
+    output: {
+      items: [
+        { itemId: "utilitycraft:silicon", count: 1, chance: 40 },
+        { itemId: "utilitycraft:wax",        count: 1, chance: 99 }
+      ]
+    },
+    energyCost: 10000,
+    seconds: 5
+  },
 ];

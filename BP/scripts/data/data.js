@@ -5,6 +5,8 @@
 // beesIds and BEE_DISPLAY_NAMES are derived automatically.
 // ============================================================
 
+import { geneLore, readGenes } from "../core/genetics.js";
+
 export const BEES = [
     { id: "minecraft:bee",                 displayName: "Bee"               },
     { id: "utilitycraft:iron_bee",         displayName: "Iron Bee"          },
@@ -42,6 +44,13 @@ export const BEES = [
     { id: "utilitycraft:tungsten_bee",      displayName: "Tungsten Bee"      },
     { id: "utilitycraft:titanium_bee",      displayName: "Titanium Bee"      },
     { id: "utilitycraft:aetherium_bee",     displayName: "Aetherium Bee"     },
+    { id: "utilitycraft:lead_bee", displayName: "Lead Bee" },
+    { id: "utilitycraft:silicon_bee", displayName: "Silicon Bee" },
+    { id: "utilitycraft:tin_bee", displayName: "Tin Bee" },
+    { id: "utilitycraft:bronze_bee", displayName: "Bronze Bee" },
+    { id: "utilitycraft:fluxite_bee", displayName: "Fluxite Bee" },
+    { id: "utilitycraft:uranium_bee", displayName: "Uranium Bee" },
+    { id: "utilitycraft:darloonite_bee", displayName: "Darloonite Bee" },
 ];
 
 export const beesIds           = BEES.map(b => b.id);
@@ -75,5 +84,6 @@ export function applyBeeCageLore(item, beeId, isBaby) {
     item.setLore([
         `§7Type: §e${name}`,
         `§7Stage: ${stage}`,
+        ...geneLore(beeId, readGenes(item)),
     ]);
 }

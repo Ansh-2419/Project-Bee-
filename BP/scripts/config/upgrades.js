@@ -15,13 +15,18 @@
 // ============================================================
 
 // ── Speed Upgrades ────────────────────────────────────────────
+// tickReduction is in GAME ticks (see config/beehive.js: base cycle 400,
+// minimum 40). Reductions stack across the hive's 4 upgrade slots.
 export const speedUpgrades = [
-    { tier: 1, itemId: "projectbee:speed_upgrade_1", tickReduction:  5, label: "Speed Upgrade I"   },
-    { tier: 2, itemId: "projectbee:speed_upgrade_2", tickReduction: 10, label: "Speed Upgrade II"  },
-    { tier: 3, itemId: "projectbee:speed_upgrade_3", tickReduction: 15, label: "Speed Upgrade III" },
-    { tier: 4, itemId: "projectbee:speed_upgrade_4", tickReduction: 20, label: "Speed Upgrade IV"  },
-    { tier: 5, itemId: "projectbee:speed_upgrade_5", tickReduction: 25, label: "Speed Upgrade V"   },
+    { tier: 1, itemId: "projectbee:speed_upgrade_1", tickReduction:  20, label: "Speed Upgrade I"   },
+    { tier: 2, itemId: "projectbee:speed_upgrade_2", tickReduction:  40, label: "Speed Upgrade II"  },
+    { tier: 3, itemId: "projectbee:speed_upgrade_3", tickReduction:  60, label: "Speed Upgrade III" },
+    { tier: 4, itemId: "projectbee:speed_upgrade_4", tickReduction:  80, label: "Speed Upgrade IV"  },
+    { tier: 5, itemId: "projectbee:speed_upgrade_5", tickReduction: 100, label: "Speed Upgrade V"   },
 ];
+
+// The generic UtilityCraft speed upgrade also works in a hive.
+export const legacySpeedUpgrade = { itemId: "utilitycraft:speed_upgrade", tickReduction: 60 };
 
 // ── Productivity Upgrades ─────────────────────────────────────
 // Each installed productivity upgrade adds +1 to the output count multiplier.
@@ -52,7 +57,7 @@ export function getTotalSpeedBonus(slotItems) {
         const def = speedUpgrades.find(u => u.itemId === item.typeId);
         if (def) bonus += def.tickReduction;
         // Legacy UC speed upgrade support
-        if (item.typeId === "utilitycraft:speed_upgrade") bonus += 15;
+        if (item.typeId === legacySpeedUpgrade.itemId) bonus += legacySpeedUpgrade.tickReduction;
     }
     return bonus;
 }
@@ -94,4 +99,42 @@ export function getUpgradeSummaryLines(slotItems) {
     if (prodMult > 1) lines.push(`§7Productivity: §ax${prodMult}`);
     if (hasSimulator(slotItems)) lines.push("§7Simulator: §aON");
     return lines;
+}
+
+// ── Machine-upgrade registration payload ──────────────────────
+// DoriosCore's Machine class (Powered Centrifuge, Incubator...) only applies
+// upgrade items that were registered in its upgrade registry; the hive reads
+// its slots directly. This builds the registry payload so the SAME items work
+// in both. Perks: speed (x), energy_cost (x), productivity (extra output).
+//
+// Every tier gets its own `type`, so different tiers stack across slots just
+// like they do in the hive (the registry counts each `type` once per machine).
+export const MACHINE_ENERGY_PER_SPEED = 0.5;  // +50 % of the speed gain as extra power cost
+export const MACHINE_PRODUCTIVITY_ENERGY = 0.5;
+
+/**
+ * @param {number} baseTicks  hive base cycle (tickReduction is relative to it)
+ * @returns {Record<string, { type: string, levels: Record<number, Record<string, number>> }>}
+ */
+export function buildMachineUpgradePayload(baseTicks) {
+    const round = (n) => Math.round(n * 1000) / 1000;
+    const payload = {};
+
+    for (const u of speedUpgrades) {
+        // A cycle of (base - reduction) ticks is base / (base - reduction) times faster.
+        const speed = round(baseTicks / Math.max(1, baseTicks - u.tickReduction) - 1);
+        payload[u.itemId] = {
+            type: `projectbee_speed_${u.tier}`,
+            levels: { 1: { speed, energy_cost: round(speed * MACHINE_ENERGY_PER_SPEED) } },
+        };
+    }
+
+    for (const u of productivityUpgrades) {
+        payload[u.itemId] = {
+            type: "projectbee_productivity",
+            levels: { 1: { productivity: u.outputBonus, energy_cost: MACHINE_PRODUCTIVITY_ENERGY } },
+        };
+    }
+
+    return payload;
 }

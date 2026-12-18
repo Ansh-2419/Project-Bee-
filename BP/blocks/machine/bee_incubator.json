@@ -23,17 +23,18 @@
           false,
           true
         ]
-      },
-      "custom_components": [
-        "projectbee:bee_incubator"
-      ]
+      }
     },
     "components": {
-      "minecraft:geometry": "geometry.um_centrifuge",
+      "minecraft:geometry": "geometry.projectbee_bee_incubator",
       "minecraft:material_instances": {
         "*": {
-          "texture": "utilitycraft:bee_incubator",
+          "texture": "projectbee:machines",
           "render_method": "alpha_test"
+        },
+        "glass": {
+          "texture": "projectbee:machines",
+          "render_method": "blend"
         }
       },
       "minecraft:tick": {
@@ -50,13 +51,35 @@
       "tag:dorios:machine": {},
       "tag:dorios:energy": {},
       "tag:dorios:item": {},
-      "tag:minecraft:is_pickaxe_item_destructible": {}
+      "tag:minecraft:is_pickaxe_item_destructible": {},
+      "projectbee:bee_incubator": {
+        "entity": {
+          "type": "machine",
+          "inventory_size": 12
+        },
+        "machine": {
+          "energy_cap": 64000,
+          "energy_cost": 8000,
+          "rate_speed_base": 40,
+          "upgrades": []
+        }
+      }
     },
     "permutations": [
       {
         "condition": "q.block_state('utilitycraft:on') == true",
         "components": {
-          "minecraft:light_emission": 7
+          "minecraft:light_emission": 7,
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "projectbee:machines_on",
+              "render_method": "alpha_test"
+            },
+            "glass": {
+              "texture": "projectbee:machines_on",
+              "render_method": "blend"
+            }
+          }
         }
       },
       {

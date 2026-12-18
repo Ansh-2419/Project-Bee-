@@ -1,6 +1,7 @@
 import { system } from "@minecraft/server";
 import { isOnCooldown, setCooldown } from "../core/cooldown.js";
 import { isBee, toSpawnId } from "../core/bee.js";
+import { readGenes, writeGenes } from "../core/genetics.js";
 
 // ============================================================
 // Project Bee — Bee Conversion System
@@ -13,6 +14,8 @@ const BEE_CONVERSIONS = {
     "utilitycraft:diamond_bee":  { itemId: "minecraft:netherite_block",    result: "utilitycraft:netherite_bee"  },
     "utilitycraft:duranium_bee": { itemId: "utilitycraft:voltanium_block", result: "utilitycraft:voltanium_bee"  },
     "utilitycraft:voltanium_bee":{ itemId: "utilitycraft:adamant_block",   result: "utilitycraft:adamant_bee"    },
+    "utilitycraft:steel_bee":    { itemId: "utilitycraft:darloonite_block", result: "utilitycraft:darloonite_bee" },
+    "utilitycraft:netherite_bee":{ itemId: "utilitycraft:uranium_block",    result: "utilitycraft:uranium_bee"    },
 };
 
 // ============================================================
@@ -38,7 +41,8 @@ export function convertBee(player, bee, heldItem, slot) {
     try {
         // BUG FIX: Spawn replacement BEFORE removing the original.
         // If spawnEntity throws, the original bee is preserved.
-        dimension.spawnEntity(recipe.result, location);
+        const genes = readGenes(bee);
+        writeGenes(dimension.spawnEntity(recipe.result, location), genes);
 
         // BUG FIX: bee.isValid is a property, not a method.
         if (bee.isValid) {

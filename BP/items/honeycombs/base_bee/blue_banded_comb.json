@@ -1,0 +1,14 @@
+{
+	"format_version": "1.21.90",
+	"minecraft:item": {
+		"description": {
+			"identifier": "utilitycraft:blue_banded_comb",
+			"menu_category": {
+				"category": "items"
+			}
+		},
+		"components": {
+			"minecraft:icon": "utilitycraft:blue_banded_comb"
+		}
+	}
+}

@@ -14,6 +14,7 @@ import {
     BEE_BABY_PROP,
     applyBeeCageLore,
 } from "../data/data.js";
+import { readGenes, writeGenes, rollGenes } from "./genetics.js";
 
 /**
  * Returns true when the given type ID belongs to a supported bee.
@@ -54,6 +55,16 @@ export function toSpawnId(storageId) {
 }
 
 /**
+ * Maps a storage item ID back to the live bee ID used by recipes and
+ * the bee registry (same mapping as toSpawnId, named for intent).
+ * @param {string} storageId
+ * @returns {string}
+ */
+export function toBeeId(storageId) {
+    return toSpawnId(storageId);
+}
+
+/**
  * Builds a filled-cage ItemStack with bee data embedded.
  *
  * @param {{
@@ -63,10 +74,11 @@ export function toSpawnId(storageId) {
  * }} opts
  * @returns {ItemStack}
  */
-export function createFilledCage({ filledCageId, beeId, isBaby }) {
+export function createFilledCage({ filledCageId, beeId, isBaby, genes }) {
     const cage = new ItemStack(filledCageId, 1);
     cage.setDynamicProperty(BEE_DATA_PROP, beeId);
     cage.setDynamicProperty(BEE_BABY_PROP, isBaby);
+    writeGenes(cage, genes ?? rollGenes());
     applyBeeCageLore(cage, beeId, isBaby);
     return cage;
 }
@@ -85,7 +97,7 @@ export function readFilledCage(itemStack) {
     const beeId = itemStack.getDynamicProperty(BEE_DATA_PROP);
     if (typeof beeId !== "string") return null;
     const isBaby = itemStack.getDynamicProperty(BEE_BABY_PROP) ?? false;
-    return { beeId, isBaby: !!isBaby, filledCageIndex: idx };
+    return { beeId, isBaby: !!isBaby, filledCageIndex: idx, genes: readGenes(itemStack) };
 }
 
 /**
@@ -105,7 +117,7 @@ export function spawnBeeFromCage(dimension, location, itemStack) {
     if (data.isBaby) return false; // Baby bees cannot be released
     const spawnId = toSpawnId(data.beeId);
     try {
-        dimension.spawnEntity(spawnId, location);
+        writeGenes(dimension.spawnEntity(spawnId, location), data.genes ?? rollGenes());
         return true;
     } catch (err) {
         console.warn(`[Project Bee] spawnBeeFromCage failed: ${err}`);

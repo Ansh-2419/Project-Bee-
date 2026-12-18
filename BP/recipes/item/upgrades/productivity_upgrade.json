@@ -1,0 +1,36 @@
+{
+    "format_version": "1.21.90",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "projectbee:productivity_upgrade"
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "pattern": [
+            "HGH",
+            "GUG",
+            "HGH"
+        ],
+        "key": {
+            "H": {
+                "item": "minecraft:honeycomb"
+            },
+            "G": {
+                "item": "minecraft:gold_ingot"
+            },
+            "U": {
+                "item": "utilitycraft:upgrade_base"
+            }
+        },
+        "result": {
+            "item": "projectbee:productivity_upgrade",
+            "count": 1
+        },
+        "unlock": [
+            {
+                "item": "utilitycraft:upgrade_base"
+            }
+        ]
+    }
+}

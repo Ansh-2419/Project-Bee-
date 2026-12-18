@@ -21,6 +21,10 @@ import { world, system, ItemStack } from "@minecraft/server";
 import * as DoriosLib from "DoriosLib/index.js";
 import * as Utils from "DoriosCore/utils/entity.js";
 import { InterfaceManager } from "DoriosCore/interfaces/index.js";
+import { MachineState, createStateRegistry } from "../core/machineState.js";
+import { feedingSlabConfig } from "../config/machines.js";
+import { int } from "../core/configCheck.js";
+import { registerMachineBlock, dropContents } from "./orphans.js";
 
 const BLOCK_ID     = "projectbee:feeding_slab";
 const NORMAL_TITLE = "projectbee.feeding_slab.ui";
@@ -29,6 +33,16 @@ const DOUBLE_STATE = "projectbee:double";
 
 const SINGLE_SIZE  = 3;
 const DOUBLE_SIZE  = 6;
+
+const TITLE_SYNC_TICKS = int("feedingSlab.titleSyncTicks", feedingSlabConfig.titleSyncTicks, { min: 1, max: 1200 });
+
+// Cached entity handle per slab (core/machineState.js) so the title check
+// does not search for the entity on every tick.
+const slabStates = createStateRegistry({
+    create: () => new MachineState(),
+    resolveEntity: getBlockEntity,
+    ttl: 1200,
+});
 
 // ── Helpers ───────────────────────────────────────────────────
 
@@ -46,7 +60,8 @@ function isDouble(block) {
 
 DoriosLib.registry.blockComponent(BLOCK_ID, {
 
-    onPlace(event, { params: settings }) {
+    beforeOnPlayerPlace(event, { params: settings }) {
+        if (!event.player) return;
         const block = event.block;
         if (!block?.isValid) return;
 
@@ -86,7 +101,9 @@ DoriosLib.registry.blockComponent(BLOCK_ID, {
         const block = event.block;
         if (!block?.isValid) return;
         try {
-            const entity = getBlockEntity(block);
+            const state = slabStates.get(block);
+            if (!state.due("title", TITLE_SYNC_TICKS)) return;
+            const entity = state.resolveEntity(block);
             if (!entity?.isValid) return;
             const expected = isDouble(block) ? DOUBLE_TITLE : NORMAL_TITLE;
             if (entity.nameTag !== expected) entity.nameTag = expected;
@@ -120,8 +137,24 @@ world.beforeEvents.playerBreakBlock.subscribe(e => {
             e.block.dimension.spawnItem(item, e.block.location);
         }
         try { entity.kill(); } catch { }
+        try { slabStates.drop(e.block); } catch { }
     });
 });
+
+// Slab removed by anything other than a player (piston, explosion, command…).
+// A doubled slab also gives back its second slab, like a player break does.
+registerMachineBlock({
+    blockId: BLOCK_ID,
+    titles:  [NORMAL_TITLE, DOUBLE_TITLE],
+    release(entity, where) {
+        dropContents(entity, where);
+        if (entity.nameTag === DOUBLE_TITLE) {
+            try { where.dimension.spawnItem(new ItemStack(BLOCK_ID, 1), entity.location); } catch { }
+        }
+        slabStates.drop(where);
+    },
+});
+
 // Share the existing conversion between block and inventory-entity interaction.
 function upgradeFeedingSlab(block, player) {
     if (!block?.isValid || block.typeId !== BLOCK_ID || !player?.isValid) return;

@@ -49,4 +49,11 @@ export const incubateCost = {
     "utilitycraft:tungsten_bee":  60,
     "utilitycraft:titanium_bee":  70,
     "utilitycraft:aetherium_bee": 90,
+    "utilitycraft:lead_bee": 30,
+    "utilitycraft:silicon_bee": 40,
+    "utilitycraft:tin_bee": 40,
+    "utilitycraft:bronze_bee": 50,
+    "utilitycraft:fluxite_bee": 60,
+    "utilitycraft:uranium_bee": 70,
+    "utilitycraft:darloonite_bee": 80,
 };
