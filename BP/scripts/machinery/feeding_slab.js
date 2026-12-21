@@ -1,4 +1,4 @@
-import { getBlockEntity, getEntityBlock } from "./containerEntity.js";
+import { getBlockEntity, getEntityBlock, getInventory, createContainerEntity } from "./containerEntity.js";
 // ============================================================
 // Project Bee — Feeding Slab
 //
@@ -19,8 +19,6 @@ import { getBlockEntity, getEntityBlock } from "./containerEntity.js";
 
 import { world, system, ItemStack } from "@minecraft/server";
 import * as DoriosLib from "DoriosLib/index.js";
-import * as Utils from "DoriosCore/utils/entity.js";
-import { InterfaceManager } from "DoriosCore/interfaces/index.js";
 import { MachineState, createStateRegistry } from "../core/machineState.js";
 import { feedingSlabConfig } from "../config/machines.js";
 import { int } from "../core/configCheck.js";
@@ -47,10 +45,6 @@ const slabStates = createStateRegistry({
 // ── Helpers ───────────────────────────────────────────────────
 
 
-function getInventory(entity) {
-    return entity?.getComponent("minecraft:inventory")?.container;
-}
-
 function isDouble(block) {
     try { return block.permutation.getState(DOUBLE_STATE) === true; }
     catch { return false; }
@@ -70,21 +64,9 @@ DoriosLib.registry.blockComponent(BLOCK_ID, {
                 const double  = isDouble(block);
                 const invSize = double ? DOUBLE_SIZE : SINGLE_SIZE;
 
-                const entity = Utils.spawnEntity(block, {
-                    entity: { type: "container", inventory_size: invSize }
-                });
-
-                if (!entity?.isValid) {
+                if (!createContainerEntity(block, invSize, double ? DOUBLE_TITLE : NORMAL_TITLE)) {
                     console.warn("[Project Bee] Feeding Slab entity spawn failed.");
-                    return;
                 }
-
-                entity.nameTag = double ? DOUBLE_TITLE : NORMAL_TITLE;
-
-                system.run(() => {
-                    if (!entity?.isValid) return;
-                    try { InterfaceManager.ensureEntityInterfaces(entity); } catch { }
-                });
             } catch (err) {
                 console.warn(`[Project Bee] Feeding Slab onPlace error: ${err}`);
             }
@@ -196,29 +178,11 @@ function upgradeFeedingSlab(block, player) {
     // Spawn new 6-slot entity and restore items
     system.run(() => {
         try {
-            const entity = Utils.spawnEntity(block, {
-                entity: { type: "container", inventory_size: DOUBLE_SIZE }
+            const entity = createContainerEntity(block, DOUBLE_SIZE, DOUBLE_TITLE, e => {
+                const inv = getInventory(e);
+                savedItems.forEach((item, i) => item && inv?.getSlot(i).setItem(item));
             });
-
-            if (!entity?.isValid) {
-                console.warn("[Project Bee] Feeding Slab double entity spawn failed.");
-                return;
-            }
-
-            entity.nameTag = DOUBLE_TITLE;
-
-            // Restore saved items into the new inventory
-            const inv = getInventory(entity);
-            if (inv) {
-                for (let i = 0; i < savedItems.length; i++) {
-                    if (savedItems[i]) inv.getSlot(i).setItem(savedItems[i]);
-                }
-            }
-
-            system.run(() => {
-                if (!entity?.isValid) return;
-                try { InterfaceManager.ensureEntityInterfaces(entity); } catch { }
-            });
+            if (!entity) console.warn("[Project Bee] Feeding Slab double entity spawn failed.");
         } catch (err) {
             console.warn(`[Project Bee] Feeding Slab double upgrade error: ${err}`);
         }

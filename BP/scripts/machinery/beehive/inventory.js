@@ -7,24 +7,25 @@
 
 import { ItemLockMode, ItemStack } from "@minecraft/server";
 import { PROGRESS_PREFIX } from "./constants.js";
+import { writeGenes } from "../../core/genetics.js";
 
 /**
  * @param {import("@minecraft/server").Entity | undefined} entity
  * @returns {import("@minecraft/server").Container | undefined}
  */
-export function getInventory(entity) {
-    return entity?.getComponent("minecraft:inventory")?.container;
-}
+export { getInventory } from "../containerEntity.js";
 
 /**
  * Creates the item stored in a bee slot.
  * ItemLockMode.slot stops players dragging bees out of the UI; script code
  * can still replace the item with setItem().
  * @param {string} storageId
+ * @param {string} [genes] encoded genes stored on the item
  */
-export function makeBeeItem(storageId) {
+export function makeBeeItem(storageId, genes) {
     const item = new ItemStack(storageId, 1);
     item.lockMode = ItemLockMode.slot;
+    writeGenes(item, genes); // lets a stray bee be turned back into a cage without losing genes
     return item;
 }
 

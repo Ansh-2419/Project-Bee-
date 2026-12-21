@@ -11,14 +11,13 @@
 // ============================================================
 
 import { system, ItemStack } from "@minecraft/server";
-import * as Utils from "DoriosCore/utils/entity.js";
-import { InterfaceManager } from "DoriosCore/interfaces/index.js";
 import { toSpawnId, toBeeId } from "../../core/bee.js";
 import { readGenes, writeGenes } from "../../core/genetics.js";
 import { warnThrottled } from "../../core/log.js";
-import { beesIds } from "../../data/data.js";
+import { beesSet } from "../../data/data.js";
 import { EXPANDED_TAG, LAYOUTS, beeGenesProp } from "./constants.js";
 import { getInventory, makeBeeItem, progressItemId, isUiItem, dropItems } from "./inventory.js";
+import { createContainerEntity } from "../containerEntity.js";
 import { hasExtensionBox } from "./detection.js";
 import { dropHiveState, writeHiveData } from "./state.js";
 
@@ -35,24 +34,10 @@ import { dropHiveState, writeHiveData } from "./state.js";
  * @returns {import("@minecraft/server").Entity | undefined}
  */
 export function createHiveEntity(block, layout, inventorySize = layout.inventorySize) {
-    const entity = Utils.spawnEntity(block, {
-        entity: { type: "container", inventory_size: inventorySize },
+    return createContainerEntity(block, inventorySize, layout.title, entity => {
+        if (layout.expanded) entity.addTag(EXPANDED_TAG);
+        getInventory(entity)?.getSlot(layout.progressSlot).setItem(new ItemStack(progressItemId(0), 1));
     });
-    if (!entity?.isValid) return undefined;
-
-    entity.nameTag = layout.title;
-    if (layout.expanded) entity.addTag(EXPANDED_TAG);
-
-    getInventory(entity)
-        ?.getSlot(layout.progressSlot)
-        .setItem(new ItemStack(progressItemId(0), 1));
-
-    system.run(() => {
-        if (!entity?.isValid) return;
-        try { InterfaceManager.ensureEntityInterfaces(entity); } catch { }
-    });
-
-    return entity;
 }
 
 // ── Sync ──────────────────────────────────────────────────────
@@ -161,7 +146,7 @@ function rebuildEntity(hive, expand) {
             snapshot.bees.forEach(({ item, progress: value, genes }, idx) => {
                 if (!item || idx >= target.beeSlots.length) return;
                 const slot = target.beeSlots[idx];
-                inv.getSlot(slot).setItem(makeBeeItem(item.typeId));
+                inv.getSlot(slot).setItem(makeBeeItem(item.typeId, genes));
                 entity.setDynamicProperty(beeGenesProp(slot), genes);
                 if (value) progress.set(slot, value);
             });
@@ -198,7 +183,7 @@ function releaseSnapshot(snapshot, block, dimension) {
     for (const { item, genes } of snapshot.bees) {
         if (!item) continue;
         const beeId = toBeeId(item.typeId);
-        if (!beesIds.includes(beeId)) continue;
+        if (!beesSet.has(beeId)) continue;
         try { writeGenes(dimension.spawnEntity(toSpawnId(item.typeId), location), genes); } catch { }
     }
     dropItems([...snapshot.upgrades, ...snapshot.outputs, snapshot.bottle], location, dimension);

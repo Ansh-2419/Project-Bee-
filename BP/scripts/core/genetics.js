@@ -5,9 +5,7 @@ export const GENES_PROP = "pb:genes";
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
-export function prettyName(id) {
-    return id.split(":")[1].replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
-}
+export { formatIdentifier as prettyName } from "../DoriosLib/text/index.js";
 
 export function readGenes(source) {
     try {
@@ -26,17 +24,24 @@ export function encodeGenes({ level, vigor, flower, parents }) {
     return JSON.stringify([level, vigor, flower ?? "", parents ?? []]);
 }
 
+const decodeCache = new Map();
+
 export function decodeGenes(beeId, genes) {
     const fallback = { level: 1, vigor: 100, flower: "", parents: [] };
     if (!genes) return fallback;
+    const hit = decodeCache.get(genes);
+    if (hit) return hit;
     try {
         const [level, vigor, flower, parents] = JSON.parse(genes);
-        return {
+        const decoded = Object.freeze({
             level:   clamp(Math.floor(level), 0, PRODUCTIVITY_LEVELS.length - 1),
             vigor:   clamp(vigor, cfg.vigorMin, cfg.vigorMax),
             flower:  flower ?? "",
             parents: parents ?? [],
-        };
+        });
+        if (decodeCache.size > 512) decodeCache.clear();
+        decodeCache.set(genes, decoded);
+        return decoded;
     } catch { return fallback; }
 }
 

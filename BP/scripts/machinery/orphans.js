@@ -23,6 +23,7 @@
 import { world, system } from "@minecraft/server";
 import { DEFAULT_ENTITY_ID } from "DoriosCore/index.js";
 import { TickScheduler } from "DoriosCore/machinery/tickScheduler.js";
+import { dropAllItems } from "DoriosCore/utils/entity.js";
 import { orphanConfig } from "../config/machines.js";
 import { int } from "../core/configCheck.js";
 import { warnThrottled } from "../core/log.js";
@@ -64,25 +65,9 @@ export function registerMachineBlock(spec) {
 
 // ── Contents ──────────────────────────────────────────────────
 
-const UI_TYPE_PREFIXES = ["utilitycraft:progress_", "projectbee:heart_bar_", "utilitycraft:ui_"];
-
-/** True for UI-only filler items (arrows, labels, buttons) that must never be dropped. */
-export function isUiFiller(item) {
-    if (UI_TYPE_PREFIXES.some(prefix => item.typeId.startsWith(prefix))) return true;
-    try { return item.getTags().some(tag => tag.includes("ui")); }
-    catch { return false; }
-}
-
-/** Default release: every real item falls out at the entity's position. */
-export function dropContents(entity, { dimension }) {
-    const inv = entity.getComponent("minecraft:inventory")?.container;
-    if (!inv) return;
-    for (let i = 0; i < inv.size; i++) {
-        const item = inv.getItem(i);
-        if (!item || isUiFiller(item)) continue;
-        try { dimension.spawnItem(item, entity.location); } catch { }
-        inv.setItem(i, undefined);
-    }
+/** Default release: every real item falls out at the entity's position (UI filler is skipped by Core). */
+export function dropContents(entity) {
+    dropAllItems(entity);
 }
 
 function releaseOrphan(entity, spec, dimension, location) {

@@ -17,6 +17,8 @@
 // ── Speed Upgrades ────────────────────────────────────────────
 // tickReduction is in GAME ticks (see config/beehive.js: base cycle 400,
 // minimum 40). Reductions stack across the hive's 4 upgrade slots.
+import { row } from "../core/labels.js";
+
 export const speedUpgrades = [
     { tier: 1, itemId: "projectbee:speed_upgrade_1", tickReduction:  20, label: "Speed Upgrade I"   },
     { tier: 2, itemId: "projectbee:speed_upgrade_2", tickReduction:  40, label: "Speed Upgrade II"  },
@@ -94,10 +96,10 @@ export function hasSimulator(slotItems) {
 export function getUpgradeSummaryLines(slotItems) {
     const lines = [];
     const speedBonus = getTotalSpeedBonus(slotItems);
-    if (speedBonus > 0) lines.push(`§7Speed: §a-${speedBonus}t`);
+    if (speedBonus > 0) lines.push(row("Speed", `§a-${speedBonus}t`));
     const prodMult = getTotalProductivityMultiplier(slotItems);
-    if (prodMult > 1) lines.push(`§7Productivity: §ax${prodMult}`);
-    if (hasSimulator(slotItems)) lines.push("§7Simulator: §aON");
+    if (prodMult > 1) lines.push(row("Productivity", `§ax${prodMult}`));
+    if (hasSimulator(slotItems)) lines.push(row("Simulator", "§aON"));
     return lines;
 }
 

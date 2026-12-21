@@ -11,7 +11,7 @@
 //   — gives the upgrade to the nearest player (dev/admin tool)
 // ============================================================
 
-import { world, system, ItemStack } from "@minecraft/server";
+import { world, system } from "@minecraft/server";
 import * as DoriosLib from "DoriosLib/index.js";
 
 const ITEM_ID = "utilitycraft:simulator_upgrade";
@@ -37,43 +37,13 @@ DoriosLib.registry.itemComponent(ITEM_ID, {
 system.afterEvents.scriptEventReceive.subscribe(({ id, sourceEntity }) => {
     if (id !== "projectbee:give_simulator_upgrade") return;
 
-    let player;
-
-    if (sourceEntity?.typeId === "minecraft:player") {
-        player = sourceEntity;
-    } else {
-        // Find the nearest player to the source entity, or any player.
-        const allPlayers = world.getAllPlayers();
-        if (!allPlayers.length) return;
-
-        if (sourceEntity) {
-            const loc = sourceEntity.location;
-            player = allPlayers.reduce((nearest, p) => {
-                const dx = p.location.x - loc.x;
-                const dy = p.location.y - loc.y;
-                const dz = p.location.z - loc.z;
-                const dist = dx * dx + dy * dy + dz * dz;
-                const ndx  = nearest.location.x - loc.x;
-                const ndy  = nearest.location.y - loc.y;
-                const ndz  = nearest.location.z - loc.z;
-                const ndist = ndx * ndx + ndy * ndy + ndz * ndz;
-                return dist < ndist ? p : nearest;
-            });
-        } else {
-            player = allPlayers[0];
-        }
-    }
-
+    const player = sourceEntity?.typeId === "minecraft:player"
+        ? sourceEntity
+        : sourceEntity
+            ? sourceEntity.dimension.getPlayers({ location: sourceEntity.location, closest: 1 })[0]
+            : world.getAllPlayers()[0];
     if (!player) return;
 
-    const inv = player.getComponent("minecraft:inventory")?.container;
-    if (!inv) return;
-
-    const upgrade  = new ItemStack(ITEM_ID, 1);
-    const leftover = inv.addItem(upgrade);
-    if (leftover) {
-        player.dimension.spawnItem(leftover, player.location);
-    }
-
-    player.sendMessage("§a[Project Bee] Simulator Upgrade added to your inventory.");
+    DoriosLib.player.giveItem(player, { item: ITEM_ID });
+    DoriosLib.messages.send(player, "§a[Project Bee] Simulator Upgrade added to your inventory.");
 });

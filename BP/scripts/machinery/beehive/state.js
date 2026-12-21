@@ -50,6 +50,7 @@ export class HiveState extends MachineState {
 
         // Last progress-arrow frame written to the UI (-1 = unknown)
         this.lastFrame = -1;
+        this._genes = new Map();
     }
 
     onBind(entity) {
@@ -58,6 +59,7 @@ export class HiveState extends MachineState {
         this.feederBees = null;
         this.outputBlocked = false;
         this.lastFrame = -1;
+        this._genes.clear();
     }
 
     migrate(from) {
@@ -85,11 +87,15 @@ export class HiveState extends MachineState {
     }
 
     getGenes(slot) {
+        if (this._genes.has(slot)) return this._genes.get(slot);
         const value = this.entity?.getDynamicProperty(beeGenesProp(slot));
-        return typeof value === "string" ? value : undefined;
+        const genes = typeof value === "string" ? value : undefined;
+        this._genes.set(slot, genes);
+        return genes;
     }
 
     setGenes(slot, genes) {
+        this._genes.set(slot, genes);
         this.entity?.setDynamicProperty(beeGenesProp(slot), genes);
     }
 

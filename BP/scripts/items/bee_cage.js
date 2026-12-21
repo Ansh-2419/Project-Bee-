@@ -1,6 +1,6 @@
 import { world, system, ItemStack } from "@minecraft/server";
 import {
-    beesIds,
+    beesSet,
     beeCageType,
     BEE_DATA_PROP,
     BEE_BABY_PROP,
@@ -15,6 +15,7 @@ import {
 import { isOnCooldown, setCooldown } from "../core/cooldown.js";
 import { registry } from "DoriosLib/index.js";
 import { readGenes } from "../core/genetics.js";
+import { shrinkSlot } from "../core/inventory.js";
 import { convertBee } from "./bee_conversion.js";
 
 const ACTION_ID         = "bee_cage";
@@ -63,22 +64,9 @@ function releaseBeeFromCage(player, block, cage, slot) {
         const reusable = beeCageType.reusable[cageType.index];
         const emptyId  = beeCageType.emptyCageIds[cageType.index];
 
-        if (reusable && emptyId) {
-            const amount = cage.amount;
-            if (amount > 1) {
-                cage.amount--;
-                slot.setItem(cage);
-                player.dimension.spawnItem(new ItemStack(emptyId, 1), player.location);
-            } else {
-                slot.setItem(new ItemStack(emptyId, 1));
-            }
-        } else {
-            if (cage.amount > 1) {
-                cage.amount--;
-                slot.setItem(cage);
-            } else {
-                slot.setItem(undefined);
-            }
+        const empty = reusable && emptyId ? new ItemStack(emptyId, 1) : undefined;
+        if (shrinkSlot(slot, cage, empty) && empty) {
+            player.dimension.spawnItem(empty, player.location);
         }
     });
 
@@ -113,8 +101,7 @@ function captureBeeWithEmptyCage(player, bee, heldItem, slot) {
     bee.remove();
 
     if (willDropToWorld) {
-        heldItem.amount--;
-        slot.setItem(heldItem);
+        shrinkSlot(slot, heldItem);
         player.dimension.spawnItem(filled, player.location);
     } else {
         slot.setItem(filled);
@@ -160,7 +147,7 @@ world.afterEvents.entityHitEntity.subscribe(e => {
     const { damagingEntity: player, hitEntity: bee } = e;
 
     if (!player || player.typeId !== "minecraft:player") return;
-    if (!beesIds.includes(bee.typeId)) return;
+    if (!beesSet.has(bee.typeId)) return;
 
     const inv = player.getComponent("inventory")?.container;
     if (!inv) return;

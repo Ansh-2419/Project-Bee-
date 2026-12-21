@@ -1,10 +1,13 @@
-import { ItemStack } from "@minecraft/server";
 import { Machine, registerIOInterface } from "DoriosCore/index.js";
 import * as DoriosLib from "DoriosLib/index.js";
 import { centrifugeRecipes } from "../config/recipes/energy/centrifuge.js";
 import { canFitAllOutputs, insertOutputs } from "../core/recipes.js";
+import { consumeOne } from "../core/inventory.js";
 import { registerMachineBlock } from "./orphans.js";
 import { withDefaults } from "./machineDefaults.js";
+
+const recipesByInput = new Map();
+for (const r of centrifugeRecipes) if (!recipesByInput.has(r.input.itemId)) recipesByInput.set(r.input.itemId, r);
 
 const PROGRESS_SLOT = 2;
 const INPUT_SLOT    = 3;
@@ -75,7 +78,7 @@ DoriosLib.registry.blockComponent(MACHINE_ID, {
             return;
         }
 
-        const recipe = centrifugeRecipes.find(r => r.input.itemId === inputItem.typeId);
+        const recipe = recipesByInput.get(inputItem.typeId);
         if (!recipe) {
             machine.showWarning("Invalid Input");
             return;
@@ -106,7 +109,7 @@ DoriosLib.registry.blockComponent(MACHINE_ID, {
 
         // ── Cycle complete ─────────────────────────────────────
         if (progress >= energyCost) {
-            consumeInput(inv, INPUT_SLOT);
+            consumeOne(inv, INPUT_SLOT);
             insertOutputs(inv, OUTPUT_SLOTS, rolledOutputs);
             machine.setProgress(0, { display: true });
             machine.on();
@@ -154,13 +157,3 @@ function rollOutputs(recipe, multiplier = 1) {
     return result;
 }
 
-function consumeInput(inv, slot) {
-    const item = inv.getItem(slot);
-    if (!item) return;
-    if (item.amount > 1) {
-        item.amount--;
-        inv.setItem(slot, item);
-    } else {
-        inv.setItem(slot, undefined);
-    }
-}

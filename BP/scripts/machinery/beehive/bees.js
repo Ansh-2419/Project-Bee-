@@ -10,7 +10,7 @@
 import { canFitAllOutputs, insertOutputs } from "../../core/recipes.js";
 import { canFitItemStack, insertItemStack, consumeOne } from "../../core/inventory.js";
 import { toStorageId, toBeeId, readFilledCage, createFilledCage } from "../../core/bee.js";
-import { beesIds, beeCageType } from "../../data/data.js";
+import { beesSet, beeCageType } from "../../data/data.js";
 import { readGenes, rollGenes } from "../../core/genetics.js";
 import { makeBeeItem } from "./inventory.js";
 
@@ -22,8 +22,9 @@ export function addBeeToSlot(hive, storageId, genes) {
     const { inv, layout, state } = hive;
     const target = layout.beeSlots.find(i => !inv.getItem(i));
     if (target === undefined) return false;
-    state.setGenes(target, genes ?? rollGenes());
-    inv.getSlot(target).setItem(makeBeeItem(storageId));
+    const beeGenes = genes ?? rollGenes();
+    state.setGenes(target, beeGenes);
+    inv.getSlot(target).setItem(makeBeeItem(storageId, beeGenes));
     return true;
 }
 
@@ -43,7 +44,7 @@ export function drainBeeInputSlot(hive) {
     const filled = readFilledCage(inputItem);
     if (filled) {
         const beeId = toBeeId(filled.beeId);
-        if (!beesIds.includes(beeId)) return;
+        if (!beesSet.has(beeId)) return;
 
         if (filled.isBaby) {
             if (!insertItemStack(inv, layout.outputSlots, inputItem)) return;
@@ -74,7 +75,7 @@ export function drainBeeInputSlot(hive) {
         if (!beeItem) return;
 
         const beeId = toBeeId(beeItem.typeId);
-        if (!beesIds.includes(beeId)) return;
+        if (!beesSet.has(beeId)) return;
 
         const filledCage = createFilledCage({
             filledCageId: beeCageType.filledCageIds[emptyIndex],
@@ -93,7 +94,7 @@ export function drainBeeInputSlot(hive) {
     }
 
     // ── Raw bee item ──────────────────────────────────────────
-    if (!beesIds.includes(inputItem.typeId)) return;
+    if (!beesSet.has(inputItem.typeId)) return;
     if (addBeeToSlot(hive, toStorageId(inputItem.typeId))) {
         consumeOne(inv, layout.beeInputSlot);
     }
@@ -108,7 +109,7 @@ export function collectNearbyBees(hive) {
 
     const nearby = dimension
         .getEntities({ maxDistance: 2, location: block.location })
-        .filter(e => beesIds.includes(e.typeId));
+        .filter(e => beesSet.has(e.typeId));
 
     for (const bee of nearby) {
         if (bee.getComponent("minecraft:is_baby")) continue;

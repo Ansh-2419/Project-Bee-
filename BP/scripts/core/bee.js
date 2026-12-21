@@ -7,7 +7,7 @@
 
 import { ItemStack } from "@minecraft/server";
 import {
-    beesIds,
+    beesSet,
     BEE_DISPLAY_NAMES,
     beeCageType,
     BEE_DATA_PROP,
@@ -22,7 +22,7 @@ import { readGenes, writeGenes, rollGenes } from "./genetics.js";
  * @returns {boolean}
  */
 export function isBee(typeId) {
-    return beesIds.includes(typeId);
+    return beesSet.has(typeId);
 }
 
 /**

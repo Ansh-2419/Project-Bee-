@@ -103,3 +103,22 @@ export function consumeOne(container, slotIndex) {
     }
     return true;
 }
+
+/**
+ * Takes one item out of a ContainerSlot. When it was the last one the slot
+ * becomes `replacement` (default: empty).
+ *
+ * @param {import("@minecraft/server").ContainerSlot} slot
+ * @param {import("@minecraft/server").ItemStack} [item]  stack currently in the slot
+ * @param {import("@minecraft/server").ItemStack} [replacement]
+ * @returns {boolean} true when part of the stack remains
+ */
+export function shrinkSlot(slot, item = slot.getItem(), replacement) {
+    if (item.amount > 1) {
+        item.amount--;
+        slot.setItem(item);
+        return true;
+    }
+    slot.setItem(replacement);
+    return false;
+}

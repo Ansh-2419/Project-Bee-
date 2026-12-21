@@ -1,27 +1,26 @@
 // ============================================================
-// Project Bee — Advanced Beehive / output export
+// Project Bee — hopper export (shared by hive and breeding chamber)
 // ============================================================
 
 /**
- * Moves output items into a hopper directly below the hive.
- * Partial transfers keep the remainder in the hive.
+ * Moves items from `slots` of `inv` into a hopper directly below `block`.
+ * Partial transfers keep the remainder in the source.
  */
-export function transferToHopper(hive) {
-    const { block, dimension, inv, layout } = hive;
+export function exportToHopper(block, inv, slots) {
     try {
-        const { x, y, z } = block.location;
-        const hopper = dimension.getBlock({ x, y: y - 1, z });
+        const hopper = block.below();
         if (hopper?.typeId !== "minecraft:hopper") return;
-
         const dest = hopper.getComponent("inventory")?.container;
         if (!dest) return;
 
-        for (const i of layout.outputSlots) {
+        for (const i of slots) {
             const item = inv.getItem(i);
             if (!item) continue;
             const remainder = dest.addItem(item);
-            if (!remainder) inv.getSlot(i).setItem(undefined);
-            else if (remainder.amount !== item.amount) inv.getSlot(i).setItem(remainder);
+            if (!remainder) inv.setItem(i, undefined);
+            else if (remainder.amount !== item.amount) inv.setItem(i, remainder);
         }
     } catch { }
 }
+
+export const transferToHopper = ({ block, inv, layout }) => exportToHopper(block, inv, layout.outputSlots);

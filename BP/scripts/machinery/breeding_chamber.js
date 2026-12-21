@@ -1,4 +1,4 @@
-import { getBlockEntity } from "./containerEntity.js";
+import { getBlockEntity, getInventory, createContainerEntity } from "./containerEntity.js";
 // ============================================================
 // Project Bee — Breeding Chamber
 //
@@ -18,16 +18,18 @@ import { getBlockEntity } from "./containerEntity.js";
 import { world, system, ItemStack, ItemLockMode } from "@minecraft/server";
 import * as DoriosLib from "DoriosLib/index.js";
 import * as Utils from "DoriosCore/utils/entity.js";
-import { InterfaceManager } from "DoriosCore/interfaces/index.js";
 import { breedingRecipes } from "../config/recipes/breeding_chamber.js";
 import { beeCageType, applyBeeCageLore } from "../data/data.js";
+import { BLANK, status, section, row, bar, writeLabel } from "../core/labels.js";
 import { rollWeightedOutput } from "../core/recipes.js";
+import { consumeOne } from "../core/inventory.js";
 import { toBeeId, readFilledCage, createFilledCage } from "../core/bee.js";
 import { decodeGenes, breedGenes, rollGenes, writeGenes, legendaryChance, levelLabel, prettyName } from "../core/genetics.js";
 import { geneticsConfig } from "../config/genetics.js";
 import { MachineState, createStateRegistry } from "../core/machineState.js";
 import { breedingConfig } from "../config/machines.js";
 import { int } from "../core/configCheck.js";
+import { exportToHopper } from "./beehive/output.js";
 import { registerMachineBlock, dropContents } from "./orphans.js";
 
 const BLOCK_ID = "projectbee:breeding_chamber";
@@ -79,10 +81,6 @@ const chamberStates = createStateRegistry({
 
 // ── Helpers ─────────────────────────────────────────────────────
 
-function getInventory(entity) {
-    return entity?.getComponent("minecraft:inventory")?.container;
-}
-
 /**
  * UI-only items are slot-locked so players cannot drag them out of the
  * machine GUI (script code can still replace them with setItem()).
@@ -128,13 +126,6 @@ function canFitOutput(inv) {
 function canProduce(inv) {
     const cage = inv.getItem(EMPTY_CAGE_SLOT);
     return !!cage && beeCageType.emptyCageIds.includes(cage.typeId) && canFitOutput(inv);
-}
-
-function consumeOne(inv, slot) {
-    const item = inv.getItem(slot);
-    if (!item) return;
-    if (item.amount > 1) { item.amount--; inv.setItem(slot, item); }
-    else inv.setItem(slot, undefined);
 }
 
 function insertFilledCage(inv, beeId, genes) {
@@ -189,40 +180,54 @@ function evaluate(inv) {
     return result;
 }
 
+const WATCHED_SLOTS = [CAGE_SLOT_1, CAGE_SLOT_2, FLOWER_SLOT_1, FLOWER_SLOT_2, EMPTY_CAGE_SLOT, ...OUTPUT_SLOTS];
+
+/** Cheap fingerprint of the slots evaluate() depends on. */
+function signature(inv) {
+    let out = "";
+    for (const i of WATCHED_SLOTS) {
+        const item = inv.getItem(i);
+        out += item ? `${item.typeId}x${item.amount}|` : "-|";
+    }
+    return out;
+}
+
 function updateLabel(inv, info, tick) {
-    const lines = [];
+    const percent = Math.floor((Math.min(tick, info.duration) / info.duration) * 100);
+    const ready   = tick >= info.duration;
+
+    const lines = [
+        status(info.problem
+            ? `§c${info.problem}`
+            : ready ? (canProduce(inv) ? "§aHatching" : "§cNeed cage/space") : "§aBreeding"),
+        BLANK,
+        section("Parents"),
+    ];
+
     info.parents.forEach((parent, index) => {
         if (!parent) {
-            lines.push(`§7Parent ${index + 1}: §8none`);
+            lines.push(row(`Parent ${index + 1}`, "§8none"));
             return;
         }
         const genes = decodeGenes(parent.beeId, parent.genes);
-        lines.push(`§e${prettyName(parent.beeId)}`);
-        lines.push(`${levelLabel(genes.level)} §7${genes.vigor}%`);
-        lines.push(`§7Likes: §d${genes.flower ? prettyName(genes.flower) : "Any"}`);
+        lines.push(
+            `§r§e${prettyName(parent.beeId)}`,
+            `§r${levelLabel(genes.level)} §7${genes.vigor}%`,
+            row("Likes", `§d${genes.flower ? prettyName(genes.flower) : "Any"}`),
+        );
     });
 
-    const percent = Math.floor((Math.min(tick, info.duration) / info.duration) * 100);
-    lines.push(`§7Progress: §a${percent}%`);
+    lines.push(BLANK, section("Breeding"), row("Progress", `${bar(tick, info.duration)} §7${percent}%`));
 
     if (info.pairing) {
         const wanted = info.pairing.flowerTypes;
-        lines.push(wanted.length > 2
-            ? "§7Needs: §fany flowers"
-            : `§7Needs: §f${wanted.map(prettyName).join(", ")}`.slice(0, 50));
-        lines.push(`§7Legendary: §6${Math.round(legendaryChance(info.parents) * 100)}%`);
+        lines.push(
+            row("Needs", wanted.length > 2 ? "any flowers" : wanted.map(prettyName).join(", ").slice(0, 30)),
+            row("Legendary", `§6${Math.round(legendaryChance(info.parents) * 100)}%`),
+        );
     }
 
-    if (info.problem) lines.push(`§c${info.problem}`);
-    else if (tick >= info.duration) lines.push(canProduce(inv) ? "§aHatching" : "§cNeed cage/space");
-    else lines.push("§aBreeding");
-
-    const current  = inv.getItem(LABEL_SLOT);
-    const existing = current?.getLore().join("\n");
-    if (existing === lines.join("\n") && current.lockMode === ItemLockMode.slot) return;
-    const label = new ItemStack("utilitycraft:ui_label", 1);
-    label.setLore(lines);
-    inv.getSlot(LABEL_SLOT).setItem(lockUi(label));
+    writeLabel(inv, LABEL_SLOT, lines);
 }
 
 // ── BreedingChamber class ───────────────────────────────────────
@@ -252,7 +257,12 @@ class BreedingChamber {
         });
         const hopperDue = state.due("hopper", HOPPER_TICKS, now);
 
-        const info = evaluate(inv);
+        const sig = signature(inv);
+        if (sig !== state.sig || state.due("reeval", 20, now)) {
+            state.sig = sig;
+            state.info = evaluate(inv);
+        }
+        const info = state.info;
 
         if (info.problem) {
             if (state.tick !== 0) {
@@ -285,21 +295,7 @@ class BreedingChamber {
     }
 
     transferToHopper() {
-        try {
-            const { x, y, z } = this.block.location;
-            const hopper = this.block.dimension.getBlock({ x, y: y - 1, z });
-            if (hopper?.typeId !== "minecraft:hopper") return;
-            const src  = this.inv;
-            const dest = hopper.getComponent("inventory")?.container;
-            if (!src || !dest) return;
-            for (const i of OUTPUT_SLOTS) {
-                const item = src.getItem(i);
-                if (!item) continue;
-                const remainder = dest.addItem(item);
-                if (!remainder) src.setItem(i, undefined);
-                else if (remainder.amount !== item.amount) src.setItem(i, remainder);
-            }
-        } catch { }
+        exportToHopper(this.block, this.inv, OUTPUT_SLOTS);
     }
 }
 
@@ -312,20 +308,11 @@ DoriosLib.registry.blockComponent(BLOCK_ID, {
         if (!block?.isValid) return;
         system.run(() => {
             try {
-                const entity = Utils.spawnEntity(block, {
-                    entity: {
-                        type: "container",
-                        inventory_size: settings?.entity?.inventory_size ?? 15,
-                    },
-                });
-                if (!entity?.isValid) { console.warn("[Project Bee] Breeding chamber entity spawn failed."); return; }
-                entity.nameTag = UI_TITLE;
-                const inv = getInventory(entity);
-                if (inv) inv.getSlot(PROGRESS_SLOT).setItem(new ItemStack(heartItemId(0), 1));
-                system.run(() => {
-                    if (!entity?.isValid) return;
-                    try { InterfaceManager.ensureEntityInterfaces(entity); } catch { }
-                });
+                const entity = createContainerEntity(
+                    block, settings?.entity?.inventory_size ?? 15, UI_TITLE,
+                    e => getInventory(e)?.getSlot(PROGRESS_SLOT).setItem(new ItemStack(heartItemId(0), 1)),
+                );
+                if (!entity) console.warn("[Project Bee] Breeding chamber entity spawn failed.");
             } catch (err) {
                 console.warn(`[Project Bee] Breeding chamber onPlace error: ${err}`);
             }
@@ -347,36 +334,13 @@ world.beforeEvents.playerBreakBlock.subscribe(e => {
     if (e.block.typeId !== BLOCK_ID) return;
     const entity = getBlockEntity(e.block);
     if (!entity?.isValid) return;
-    const inv = getInventory(entity);
-    if (!inv) return;
-
-    const drops = [];
-    for (let i = 0; i < inv.size; i++) {
-        const item = inv.getItem(i);
-        if (!item) continue;
-        if (i === PROGRESS_SLOT || i === LABEL_SLOT) continue;
-        if (item.hasTag?.("utilitycraft:ui_element")) continue;
-        if (item.hasTag?.("utilitycraft:ui.element")) continue;
-        if (item.typeId.startsWith(HEART_PREFIX)) continue;
-        drops.push(item);
-    }
-
     system.run(() => {
-        for (const item of drops) {
-            try { e.block.dimension.spawnItem(item, e.block.location); } catch { }
-        }
-        // Clean up the helper entity after a confirmed block break. Empty it first and
-        // remove() it (not kill()) so nothing - heart bar, label - can drop from it.
-        try {
-            const container = getInventory(entity);
-            if (container) for (let i = 0; i < container.size; i++) container.setItem(i, undefined);
-        } catch { }
+        try { Utils.dropAllItems(entity); } catch { }
         try { if (entity.isValid) entity.remove(); } catch { }
         try { chamberStates.drop(e.block); } catch { }
     });
 });
 
-// Chamber removed by anything other than a player (piston, explosion, command…)
 registerMachineBlock({
     blockId: BLOCK_ID,
     titles:  [UI_TITLE],

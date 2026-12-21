@@ -9,7 +9,7 @@ import * as DoriosLib from "DoriosLib/index.js";
 import { toSpawnId, toBeeId } from "../../core/bee.js";
 import { writeGenes } from "../../core/genetics.js";
 import { warnThrottled } from "../../core/log.js";
-import { beesIds } from "../../data/data.js";
+import { beesSet } from "../../data/data.js";
 import { getBlockEntity } from "../containerEntity.js";
 import { BLOCK_ID, EXTENSION_BOX_ID, EXPANDED_TAG, LAYOUTS, beeGenesProp } from "./constants.js";
 import { getInventory, isUiItem, dropItems } from "./inventory.js";
@@ -88,7 +88,7 @@ function collectHiveContents(entity) {
         const item = inv.getItem(i);
         if (!item || i === layout.progressSlot || isUiItem(item)) continue;
 
-        if (beeSlotSet.has(i) && beesIds.includes(toBeeId(item.typeId))) {
+        if (beeSlotSet.has(i) && beesSet.has(toBeeId(item.typeId))) {
             beesToSpawn.push({ spawnId: toSpawnId(item.typeId), genes: entity.getDynamicProperty(beeGenesProp(i)) });
         } else {
             drops.push(item);

@@ -28,11 +28,7 @@ import { getInventory } from "./inventory.js";
 export function hasExtensionBox(block) {
     if (!block?.isValid) return false;
     try {
-        const { x, y, z } = block.location;
-        const dim   = block.dimension;
-        const above = dim.getBlock({ x, y: y + 1, z });
-        const below = dim.getBlock({ x, y: y - 1, z });
-        return above?.typeId === EXTENSION_BOX_ID || below?.typeId === EXTENSION_BOX_ID;
+        return block.above()?.typeId === EXTENSION_BOX_ID || block.below()?.typeId === EXTENSION_BOX_ID;
     } catch { return false; }
 }
 

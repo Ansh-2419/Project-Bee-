@@ -54,6 +54,7 @@ export const BEES = [
 ];
 
 export const beesIds           = BEES.map(b => b.id);
+export const beesSet           = new Set(beesIds);
 export const BEE_DISPLAY_NAMES = Object.fromEntries(BEES.map(b => [b.id, b.displayName]));
 
 // ── Cage types ────────────────────────────────────────────────

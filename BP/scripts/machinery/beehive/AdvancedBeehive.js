@@ -34,6 +34,7 @@ import { tickProduction, flushHoneyBottle } from "./production.js";
 import { updateProgressArrow, updateStatusLabel } from "./display.js";
 import { transferToHopper } from "./output.js";
 import { syncExtensionBox } from "./expansion.js";
+import "./stray.js";
 
 export class AdvancedBeehive {
     /** @param {import("@minecraft/server").Block} block */

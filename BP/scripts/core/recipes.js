@@ -9,14 +9,22 @@
 
 import { ItemStack } from "@minecraft/server";
 
+const maxStackCache = new Map();
+
+/** Max stack size of an item type (cached). */
+function maxStack(typeId) {
+    let max = maxStackCache.get(typeId);
+    if (max === undefined) {
+        max = new ItemStack(typeId, 1).maxAmount;
+        maxStackCache.set(typeId, max);
+    }
+    return max;
+}
+
 /**
- * Checks whether every item in `outputs` can fit into the container's
- * output slots without committing any changes.
- *
- * BUG FIX: The old code used `OUTPUT_SLOTS.some(i => item || space > 0)`,
- * which only verified that at least one slot had any space — it did not
- * check whether ALL outputs would fit. This caused silently lost items
- * when multiple outputs competed for the last open slot.
+ * Checks whether every output fits into `outputSlots` without changing
+ * anything. Simulates packing on a snapshot, honouring each item's real
+ * max stack size and spilling large counts across several empty slots.
  *
  * @param {import("@minecraft/server").Container} container
  * @param {number[]} outputSlots
@@ -26,53 +34,38 @@ import { ItemStack } from "@minecraft/server";
 export function canFitAllOutputs(container, outputSlots, outputs) {
     if (!container?.isValid) return false;
 
-    // Snapshot only the relevant output slots so we simulate
-    // packing without touching the full container.
     const snapshot = outputSlots.map(i => {
         const item = container.getItem(i);
-        return item
-            ? { typeId: item.typeId, amount: item.amount, max: item.maxAmount ?? 64 }
-            : null;
+        return item ? { typeId: item.typeId, amount: item.amount, max: item.maxAmount } : null;
     });
 
-    for (const out of outputs) {
-        let remaining = out.count;
+    for (const { typeId, count } of outputs) {
+        const max = maxStack(typeId);
+        let remaining = count;
 
-        // Try to stack onto existing matching items first.
         for (const slot of snapshot) {
-            if (!slot || slot.typeId !== out.typeId) continue;
-            const space = slot.max - slot.amount;
-            if (space <= 0) continue;
-            const take = Math.min(space, remaining);
+            if (remaining <= 0) break;
+            if (slot?.typeId !== typeId) continue;
+            const take = Math.min(slot.max - slot.amount, remaining);
             slot.amount += take;
             remaining -= take;
-            if (remaining <= 0) break;
         }
 
-        // Then use empty slots.
-        if (remaining > 0) {
-            for (let i = 0; i < snapshot.length; i++) {
-                if (snapshot[i] !== null) continue;
-                snapshot[i] = { typeId: out.typeId, amount: remaining, max: 64 };
-                remaining = 0;
-                break;
-            }
+        for (let i = 0; remaining > 0 && i < snapshot.length; i++) {
+            if (snapshot[i]) continue;
+            const place = Math.min(max, remaining);
+            snapshot[i] = { typeId, amount: place, max };
+            remaining -= place;
         }
 
         if (remaining > 0) return false;
     }
-
     return true;
 }
 
 /**
- * Inserts a list of outputs into the container's output slots.
- * Each item is inserted independently so a single full slot does
- * not prevent other outputs from being placed.
- *
- * BUG FIX: Old `insertOutput` only tried stacking then the first empty
- * slot — it did not split across partial stacks, so a 32-stack would
- * silently vanish when a slot already had 33 of the same item.
+ * Inserts outputs into `outputSlots`: tops up matching stacks first, then
+ * fills empty slots, never exceeding an item's max stack size.
  *
  * @param {import("@minecraft/server").Container} container
  * @param {number[]} outputSlots
@@ -81,34 +74,30 @@ export function canFitAllOutputs(container, outputSlots, outputs) {
 export function insertOutputs(container, outputSlots, outputs) {
     if (!container?.isValid) return;
 
-    for (const out of outputs) {
-        let remaining = out.count;
+    for (const { typeId, count } of outputs) {
+        const max = maxStack(typeId);
+        let remaining = count;
 
-        // Pass 1: stack onto existing matching items.
         for (const i of outputSlots) {
             if (remaining <= 0) break;
             const item = container.getItem(i);
-            if (!item || item.typeId !== out.typeId) continue;
-            const space = (item.maxAmount ?? 64) - item.amount;
-            if (space <= 0) continue;
-            const take = Math.min(space, remaining);
+            if (item?.typeId !== typeId) continue;
+            const take = Math.min(item.maxAmount - item.amount, remaining);
+            if (take <= 0) continue;
             item.amount += take;
             container.setItem(i, item);
             remaining -= take;
         }
 
-        // Pass 2: fill empty slots.
         for (const i of outputSlots) {
             if (remaining <= 0) break;
             if (container.getItem(i)) continue;
-            const place = Math.min(remaining, 64);
-            container.setItem(i, new ItemStack(out.typeId, place));
+            const place = Math.min(max, remaining);
+            container.setItem(i, new ItemStack(typeId, place));
             remaining -= place;
         }
 
-        if (remaining > 0) {
-            console.warn(`[Project Bee] insertOutputs: could not place ${remaining}x ${out.typeId}`);
-        }
+        if (remaining > 0) console.warn(`[Project Bee] insertOutputs: could not place ${remaining}x ${typeId}`);
     }
 }
 

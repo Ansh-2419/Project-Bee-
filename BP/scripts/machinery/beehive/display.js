@@ -11,6 +11,7 @@ import { toBeeId } from "../../core/bee.js";
 import { decodeGenes, cycleTicks, combsPerMinute, levelLabel, prettyName } from "../../core/genetics.js";
 import { hasNearbyFlower } from "./detection.js";
 import { progressItemId } from "./inventory.js";
+import { BLANK, status, section, row, hint, writeLabel } from "../../core/labels.js";
 import { getUpgradeSummaryLines } from "../../config/upgrades.js";
 
 /**
@@ -45,40 +46,34 @@ export function updateStatusLabel(hive, { upgradeItems, isSim, allowedBees, inte
         return item && item.amount >= item.maxAmount;
     });
 
+    const feederOk = allowedBees?.length > 0;
     const lines = [
-        `§7Bees: §e${beeCount}§7/§e${maxBees}`,
-        `§7Interval: §a${interval}t`,
-        outputFull ? "§cOutput full!" : "§aProducing",
-        isSim
-            ? (allowedBees?.length > 0 ? "§aSim: feeder OK" : "§cSim: no feeder")
-            : "§7Natural mode",
+        status(outputFull ? "§cOutput full" : beeCount === 0 ? "§7No bees" : "§aProducing"),
+        BLANK,
+        section("Hive Information"),
+        row("Bees", `${beeCount}/${maxBees}`),
+        row("Cycle", `${interval}t`),
+        row("Mode", isSim ? (feederOk ? "Simulator" : "§cSimulator (no feeder)") : "Natural"),
         ...getUpgradeSummaryLines(upgradeItems),
     ];
 
-    if (beeCount > 0) lines.push("§fLevel / combs per min");
-    for (const slot of layout.beeSlots) {
-        const bee = inv.getItem(slot);
-        if (!bee) continue;
-        const beeId = toBeeId(bee.typeId);
-        const genes = state.getGenes(slot);
-        const active = isSim
-            ? !!allowedBees?.includes(beeId)
-            : !FLOWER_REQUIRING_BEES.has(beeId) || hasNearbyFlower(block, state, now);
-        const rate = active
-            ? combsPerMinute(cycleTicks(beeId, genes, interval, MIN_RECIPE_TICKS), 3 * multiplier).toFixed(1)
-            : "idle";
-        const name = prettyName(beeId).replace(/ Bee$/, "");
-        lines.push(`§e${name} ${levelLabel(decodeGenes(beeId, genes).level)} §f${rate}`);
+    if (beeCount > 0) {
+        lines.push(BLANK, section("Bees"), hint("Level / combs per min"));
+        for (const slot of layout.beeSlots) {
+            const bee = inv.getItem(slot);
+            if (!bee) continue;
+            const beeId = toBeeId(bee.typeId);
+            const genes = state.getGenes(slot);
+            const active = isSim
+                ? !!allowedBees?.includes(beeId)
+                : !FLOWER_REQUIRING_BEES.has(beeId) || hasNearbyFlower(block, state, now);
+            const rate = active
+                ? `${combsPerMinute(cycleTicks(beeId, genes, interval, MIN_RECIPE_TICKS), 3 * multiplier).toFixed(1)}/m`
+                : "§7idle";
+            const name = prettyName(beeId).replace(/ Bee$/, "");
+            lines.push(`§r§a${name} ${levelLabel(decodeGenes(beeId, genes).level)} §f${rate}`);
+        }
     }
 
-    try {
-        const existing     = inv.getItem(layout.labelSlot);
-        const newText      = lines.join("\n");
-        const existingText = existing?.getLore?.()?.join("\n") ?? "";
-        if (existingText !== newText) {
-            const label = new ItemStack("utilitycraft:ui_label", 1);
-            label.setLore(lines);
-            inv.getSlot(layout.labelSlot).setItem(label);
-        }
-    } catch { }
+    try { writeLabel(inv, layout.labelSlot, lines); } catch { }
 }

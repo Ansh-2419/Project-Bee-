@@ -1,7 +1,7 @@
 import { system } from "@minecraft/server";
+import { shrinkSlot } from "../core/inventory.js";
 import { isOnCooldown, setCooldown } from "../core/cooldown.js";
-import { isBee, toSpawnId } from "../core/bee.js";
-import { readGenes, writeGenes } from "../core/genetics.js";
+import { readGenes, writeGenes, prettyName } from "../core/genetics.js";
 
 // ============================================================
 // Project Bee — Bee Conversion System
@@ -52,22 +52,12 @@ export function convertBee(player, bee, heldItem, slot) {
         // BUG FIX: Re-read the held slot immediately before consuming,
         // so a stale reference can't consume a different item.
         const currentItem = slot.getItem();
-        if (currentItem?.typeId === recipe.itemId) {
-            if (currentItem.amount > 1) {
-                currentItem.amount--;
-                slot.setItem(currentItem);
-            } else {
-                slot.setItem(undefined);
-            }
-        }
+        if (currentItem?.typeId === recipe.itemId) shrinkSlot(slot, currentItem);
 
         // BUG FIX: Set cooldown AFTER successful conversion only.
         setCooldown(player.id, ACTION_ID, now);
 
-        const beeName = recipe.result
-            .split(":")[1]
-            .replace(/_/g, " ")
-            .replace(/\b\w/g, c => c.toUpperCase());
+        const beeName = prettyName(recipe.result);
 
         player.sendMessage(`§aBee converted into §e${beeName}§a!`);
 
